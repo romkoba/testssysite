@@ -1,0 +1,117 @@
+{
+  "theme": "light",
+  "archetype": "3 (Pastel & Soft) mixed with Neo-Brutalism",
+  "typography": {
+    "heading_font": "Outfit",
+    "body_font": "DM Sans",
+    "scales": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl tracking-tighter font-black",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl tracking-tight font-bold",
+      "h3": "text-xl sm:text-2xl font-bold tracking-tight",
+      "h4": "text-lg sm:text-xl font-bold",
+      "body": "text-base leading-relaxed",
+      "small": "text-sm uppercase tracking-[0.2em] font-semibold"
+    }
+  },
+  "colors": {
+    "background": {
+      "main": "#FFFDF5",
+      "secondary": "#E6F0FF",
+      "accent": "#F0E6FF",
+      "card": "#FFFFFF"
+    },
+    "text": {
+      "primary": "#0A0A0A",
+      "secondary": "#333333",
+      "muted": "#555555",
+      "inverted": "#FFFFFF"
+    },
+    "border": {
+      "default": "#0A0A0A",
+      "light": "#E5E5E5"
+    },
+    "brand": {
+      "primary": "#FF3B30",
+      "secondary": "#7A00F4",
+      "warning": "#FFD60A",
+      "success": "#00C853"
+    }
+  },
+  "spacing_and_layout": {
+    "philosophy": "Neo-Brutalist modular grids with generous internal padding.",
+    "container_padding": "p-6 md:p-8",
+    "marketing_grid": "grid-cols-1 md:grid-cols-8 lg:grid-cols-12 gap-8 lg:gap-12",
+    "dashboard_grid": "grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6",
+    "radius": "rounded-lg",
+    "borders": "border-2 border-[#0A0A0A]",
+    "shadows": {
+      "default": "shadow-[4px_4px_0px_0px_#0A0A0A]",
+      "hover": "shadow-[6px_6px_0px_0px_#0A0A0A]",
+      "active": "shadow-none translate-x-[4px] translate-y-[4px]"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-[#FF3B30] text-white border-2 border-[#0A0A0A] shadow-[4px_4px_0px_0px_#0A0A0A] hover:bg-[#E6352B] hover:shadow-[6px_6px_0px_0px_#0A0A0A] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none transition-all rounded-lg font-bold px-6 py-3",
+      "secondary": "bg-[#FFD60A] text-[#0A0A0A] border-2 border-[#0A0A0A] shadow-[4px_4px_0px_0px_#0A0A0A] hover:bg-[#E5C009] hover:shadow-[6px_6px_0px_0px_#0A0A0A] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none transition-all rounded-lg font-bold px-6 py-3",
+      "outline": "bg-white text-[#0A0A0A] border-2 border-[#0A0A0A] shadow-[4px_4px_0px_0px_#0A0A0A] hover:bg-gray-50 active:translate-x-[4px] active:translate-y-[4px] active:shadow-none transition-all rounded-lg font-bold px-6 py-3"
+    },
+    "cards": {
+      "default": "bg-white border-2 border-[#0A0A0A] shadow-[4px_4px_0px_0px_#0A0A0A] rounded-lg p-6",
+      "interactive": "bg-white border-2 border-[#0A0A0A] shadow-[4px_4px_0px_0px_#0A0A0A] rounded-lg p-6 hover:-translate-y-1 hover:shadow-[8px_8px_0px_0px_#0A0A0A] transition-all cursor-pointer"
+    },
+    "progress_bar": {
+      "container": "h-6 w-full bg-white border-2 border-[#0A0A0A] rounded-full overflow-hidden",
+      "fill": "h-full bg-[#00C853] border-r-2 border-[#0A0A0A]"
+    },
+    "navigation": {
+      "header": "sticky top-0 z-50 bg-[#FFFDF5] border-b-2 border-[#0A0A0A] px-6 py-4 flex justify-between items-center"
+    },
+    "badges": {
+      "default": "inline-flex items-center px-3 py-1 bg-[#F0E6FF] text-[#7A00F4] border-2 border-[#0A0A0A] rounded-full text-sm font-bold shadow-[2px_2px_0px_0px_#0A0A0A]"
+    }
+  },
+  "motion_and_interactions": {
+    "hover_states": "Exaggerated tactile feedback. Elements should lift up and shadows should grow on hover. Buttons press down on active.",
+    "transitions": "transition-all duration-200 ease-in-out",
+    "animations": "Use framer-motion for staggering list items in dashboards. Pop-in animations for unlocking gamification badges."
+  },
+  "media": {
+    "icons_library": "lucide-react",
+    "images": {
+      "hero_abstract": {
+        "url": "https://images.unsplash.com/photo-1751644332113-2004a1b143f1?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzF8MHwxfHNlYXJjaHwxfHxjcmVhdGl2ZSUyMGNvbG9yZnVsJTIwYWJzdHJhY3QlMjAzZCUyMHNoYXBlc3xlbnwwfHx8fDE3NzY0ODcwNTh8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Colorful 3D shapes for the main landing page hero visual."
+      },
+      "student_avatar_1": {
+        "url": "https://images.unsplash.com/photo-1601348952780-d58c09dc0d4a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzN8MHwxfHNlYXJjaHwzfHxzdHVkZW50JTIwc3R1ZHlpbmclMjBsYXB0b3AlMjBwb3J0cmFpdHxlbnwwfHx8fDE3NzY0ODcwNTh8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Student avatar for dashboard profile or testimonials."
+      },
+      "student_avatar_2": {
+        "url": "https://images.unsplash.com/photo-1612299273045-362a39972259?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzN8MHwxfHNlYXJjaHwxfHxzdHVkZW50JTIwc3R1ZHlpbmclMjBsYXB0b3AlMjBwb3J0cmFpdHxlbnwwfHx8fDE3NzY0ODcwNTh8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Student/Learner profile image."
+      },
+      "brand_logo": {
+        "url": "https://images.unsplash.com/photo-1621460244115-aae28aad2b45?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNzl8MHwxfHNlYXJjaHwzfHxicmFuZCUyMGxvZ28lMjBpc29sYXRlZHxlbnwwfHx8fDE3NzY0ODcwNjR8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Gold and black heart logo for branding in nav bar."
+      },
+      "gamification_illustration": {
+        "url": "https://images.unsplash.com/photo-1767482712476-7b72663a0120?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzF8MHwxfHNlYXJjaHw0fHxjcmVhdGl2ZSUyMGNvbG9yZnVsJTIwYWJzdHJhY3QlMjAzZCUyMHNoYXBlc3xlbnwwfHx8fDE3NzY0ODcwNTh8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Colorful circular abstract shapes used as a decorative badge/achievement element."
+      }
+    }
+  },
+  "accessibility_and_testing": {
+    "contrast": "All text must exceed 4.5:1 ratio against backgrounds. Borders must be solid #0A0A0A.",
+    "testing_attributes": "Add data-testid to all buttons, links, form inputs, and interactive widgets."
+  },
+  "instructions_to_main_agent": [
+    "Strictly follow the Neo-Brutalist styling. Do NOT use soft, blurred drop-shadows. Use hard shadows: shadow-[4px_4px_0px_0px_#0A0A0A].",
+    "Do NOT use 'Inter' font. Use 'Outfit' for headings and 'DM Sans' for body.",
+    "Use solid pastel background colors for different sections (e.g. #FFFDF5, #E6F0FF) separated by 2px solid black borders.",
+    "Implement gamification UI using bold, chunky progress bars and high-contrast badges.",
+    "Ensure the Learner Dashboard utilizes the 'Control Room' grid strategy with tight gaps (gap-6) and distinct module borders.",
+    "Do NOT center align text by default. Left align paragraphs and dense content.",
+    "Ensure all components (Cards, Buttons, Inputs) have a border-2 border-[#0A0A0A]."
+  ]
+}
