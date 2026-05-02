@@ -34,6 +34,31 @@ cd backend
 python devin_telegram_bot.py --poll
 ```
 
+## Deploy to Railway 24/7
+
+The repo includes a Railway config for a polling worker:
+
+- `railway.json`
+- `backend/Dockerfile.telegram-bot`
+- `backend/requirements-telegram-bot.txt`
+
+Set these Railway variables:
+
+- `TELEGRAM_BOT_TOKEN`
+- `DEVIN_API_KEY`
+- `DEVIN_ORG_ID`
+- optional `DEVIN_CREATE_AS_USER_ID`
+- optional `DEVIN_DEFAULT_REPOS`
+
+The service starts with:
+
+```bash
+python devin_telegram_bot.py --poll
+```
+
+Railway will restart the worker automatically if it exits. Do not configure a
+Telegram webhook for the same bot while polling is running.
+
 ## Run as FastAPI webhook
 
 The app exposes:
@@ -47,4 +72,11 @@ Set the webhook with Telegram:
 curl "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/setWebhook" \
   -d "url=https://YOUR_DOMAIN/api/telegram/webhook" \
   -d "secret_token=$TELEGRAM_WEBHOOK_SECRET"
+```
+
+For webhook deployments, use a web service start command instead of the polling
+worker, for example:
+
+```bash
+uvicorn server:app --host 0.0.0.0 --port $PORT
 ```
