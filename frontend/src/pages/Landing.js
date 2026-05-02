@@ -35,13 +35,6 @@ const Landing = () => {
     }
   ];
 
-  const stats = [
-    { value: "50K+", label: "Active Learners" },
-    { value: "200+", label: "Courses" },
-    { value: "95%", label: "Completion Rate" },
-    { value: "4.9", label: "Average Rating" }
-  ];
-
   const testimonials = [
     {
       name: "Sarah Chen",
@@ -111,16 +104,6 @@ const Landing = () => {
                 <Play className="mr-2 w-5 h-5" />
                 Watch Demo
               </Button>
-            </div>
-            
-            {/* Quick Stats */}
-            <div className="flex flex-wrap gap-8 mt-12">
-              {stats.map((stat, i) => (
-                <div key={i} className="text-left">
-                  <div className="font-['Outfit'] text-3xl font-black text-[#0A0A0A]">{stat.value}</div>
-                  <div className="text-sm text-[#555555]">{stat.label}</div>
-                </div>
-              ))}
             </div>
           </div>
 
