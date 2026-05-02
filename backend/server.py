@@ -11,6 +11,7 @@ import uuid
 from datetime import datetime, timezone, timedelta
 import httpx
 import json
+from devin_telegram_bot import create_router as create_telegram_router
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
@@ -786,6 +787,7 @@ async def root():
     return {"message": "LearnZero API", "version": "1.0.0"}
 
 app.include_router(api_router)
+app.include_router(create_telegram_router())
 
 app.add_middleware(
     CORSMiddleware,

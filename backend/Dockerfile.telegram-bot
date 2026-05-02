@@ -1,0 +1,13 @@
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+
+WORKDIR /app
+
+COPY backend/requirements-telegram-bot.txt .
+RUN pip install --no-cache-dir -r requirements-telegram-bot.txt
+
+COPY backend/devin_telegram_bot.py .
+
+CMD ["python", "devin_telegram_bot.py", "--poll"]
