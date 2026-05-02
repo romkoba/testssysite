@@ -2,6 +2,7 @@ import argparse
 import asyncio
 import logging
 import os
+import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Optional
@@ -87,13 +88,48 @@ MODE_PROMPTS = {
 COMMAND_ALIASES = {
     "/analyst": "analyst",
     "/analyze": "analyst",
+    "/аналітик": "analyst",
+    "/аналитик": "analyst",
     "/planner": "planner",
     "/plan": "planner",
+    "/планувальник": "planner",
+    "/планировщик": "planner",
     "/coder": "coder",
     "/code": "coder",
     "/new": "coder",
+    "/кодер": "coder",
     "/coach": "coach",
+    "/коуч": "coach",
 }
+
+CYRILLIC_HOMOGLYPHS = str.maketrans(
+    {
+        "а": "a",
+        "А": "a",
+        "е": "e",
+        "Е": "e",
+        "о": "o",
+        "О": "o",
+        "р": "p",
+        "Р": "p",
+        "с": "c",
+        "С": "c",
+        "у": "y",
+        "У": "y",
+        "х": "x",
+        "Х": "x",
+        "і": "i",
+        "І": "i",
+        "ї": "i",
+        "Ї": "i",
+        "һ": "h",
+        "Һ": "h",
+    }
+)
+
+SLASH_VARIANTS = str.maketrans({"／": "/", "⁄": "/", "∕": "/", "╱": "/"})
+
+COMMAND_WRAPPERS = "`*_~ \t\r\n"
 
 HELP_TEXT = """Привіт. Я Telegram-бот для запуску Devin у 4 режимах:
 
@@ -124,6 +160,21 @@ def _strip_bot_mention(command: str) -> str:
     return command.split("@", 1)[0]
 
 
+def _clean_incoming_text(text: str) -> str:
+    cleaned = unicodedata.normalize("NFKC", text)
+    for character in ("\u200b", "\u200c", "\u200d", "\ufeff"):
+        cleaned = cleaned.replace(character, "")
+    return cleaned.replace("\xa0", " ").strip()
+
+
+def _normalize_command(command: str) -> str:
+    normalized = _strip_bot_mention(command.strip(COMMAND_WRAPPERS).lower())
+    normalized = normalized.translate(SLASH_VARIANTS)
+    if normalized in COMMAND_ALIASES or normalized in {"/start", "/help", "/status"}:
+        return normalized
+    return normalized.translate(CYRILLIC_HOMOGLYPHS)
+
+
 def _build_prompt(mode: str, user_text: str) -> str:
     mode_title, instruction = MODE_PROMPTS[mode]
     return (
@@ -134,12 +185,14 @@ def _build_prompt(mode: str, user_text: str) -> str:
 
 
 def parse_command(text: str) -> BotCommand:
-    text = text.strip()
+    text = _clean_incoming_text(text)
     if not text:
         raise ValueError("Надішліть команду і текст задачі. /help покаже приклади.")
 
-    raw_command, _, rest = text.partition(" ")
-    command = _strip_bot_mention(raw_command.lower())
+    parts = text.split(maxsplit=1)
+    raw_command = parts[0]
+    rest = parts[1] if len(parts) > 1 else ""
+    command = _normalize_command(raw_command)
 
     if command in {"/start", "/help"}:
         return BotCommand(mode="help", title="Help", prompt="")
