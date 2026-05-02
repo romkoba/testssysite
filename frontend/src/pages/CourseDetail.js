@@ -22,6 +22,7 @@ const CourseDetail = () => {
   useEffect(() => {
     fetchCourse();
     checkEnrollment();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [courseId]);
 
   const fetchCourse = async () => {

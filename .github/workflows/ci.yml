@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend:
+    name: Frontend (lint + build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: frontend/.nvmrc
+          cache: yarn
+          cache-dependency-path: frontend/yarn.lock
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+
+      - name: Build (also runs ESLint via craco/react-scripts in CI mode)
+        env:
+          # Build-time URL is just a placeholder for CI — real value is set in
+          # Netlify's environment.
+          REACT_APP_BACKEND_URL: https://example.invalid
+          CI: "true"
+        run: yarn build
+
+  backend:
+    name: Backend (compile + import)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies (excluding emergentintegrations)
+        run: |
+          # emergentintegrations lives on a private index — skip in CI.
+          grep -v '^emergentintegrations' requirements.txt > /tmp/req.txt
+          pip install -r /tmp/req.txt
+
+      - name: Syntax check
+        run: python -m compileall -q server.py
+
+      - name: Lint (flake8, non-blocking)
+        continue-on-error: true
+        run: flake8 server.py --max-line-length=120 --extend-ignore=E501,W503

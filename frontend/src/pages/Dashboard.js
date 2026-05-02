@@ -23,6 +23,7 @@ const Dashboard = () => {
   useEffect(() => {
     fetchData();
     updateStreak();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const fetchData = async () => {

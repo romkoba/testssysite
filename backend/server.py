@@ -787,13 +787,25 @@ async def root():
 
 app.include_router(api_router)
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_credentials=True,
-    allow_origins=["*"],
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+# CORS: when credentials are sent, browsers reject `*` origins, so we read an
+# explicit allowlist from CORS_ORIGINS (comma-separated) and fall back to a
+# wildcard regex only when explicitly enabled via CORS_ALLOW_ALL=true (dev only).
+_cors_origins_env = os.environ.get("CORS_ORIGINS", "")
+allowed_origins = [o.strip() for o in _cors_origins_env.split(",") if o.strip()]
+allow_all = os.environ.get("CORS_ALLOW_ALL", "false").lower() == "true"
+
+cors_kwargs = {
+    "allow_credentials": True,
+    "allow_methods": ["*"],
+    "allow_headers": ["*"],
+}
+if allow_all:
+    # Permissive dev-mode: any origin is reflected, credentials allowed.
+    cors_kwargs["allow_origin_regex"] = ".*"
+else:
+    cors_kwargs["allow_origins"] = allowed_origins or ["http://localhost:3000"]
+
+app.add_middleware(CORSMiddleware, **cors_kwargs)
 
 @app.on_event("shutdown")
 async def shutdown_db_client():

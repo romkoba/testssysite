@@ -1,26 +1,35 @@
-import { useEffect, useRef } from "react";
+import { lazy, Suspense, useEffect, useRef } from "react";
 import "@/App.css";
 import { BrowserRouter, Routes, Route, useLocation, useNavigate } from "react-router-dom";
 import { Toaster } from "./components/ui/sonner";
 
-// Pages
-import Landing from "./pages/Landing";
-import Dashboard from "./pages/Dashboard";
-import Courses from "./pages/Courses";
-import CourseDetail from "./pages/CourseDetail";
-import CoursePlayer from "./pages/CoursePlayer";
-import LearningPath from "./pages/LearningPath";
-import Discussions from "./pages/Discussions";
-import Leaderboard from "./pages/Leaderboard";
-import InstructorDashboard from "./pages/InstructorDashboard";
-import Profile from "./pages/Profile";
-import AuthCallback from "./pages/AuthCallback";
+// Pages — lazy-loaded so each route ships only what it needs
+const Landing = lazy(() => import("./pages/Landing"));
+const Dashboard = lazy(() => import("./pages/Dashboard"));
+const Courses = lazy(() => import("./pages/Courses"));
+const CourseDetail = lazy(() => import("./pages/CourseDetail"));
+const CoursePlayer = lazy(() => import("./pages/CoursePlayer"));
+const LearningPath = lazy(() => import("./pages/LearningPath"));
+const Discussions = lazy(() => import("./pages/Discussions"));
+const Leaderboard = lazy(() => import("./pages/Leaderboard"));
+const InstructorDashboard = lazy(() => import("./pages/InstructorDashboard"));
+const Profile = lazy(() => import("./pages/Profile"));
+const AuthCallback = lazy(() => import("./pages/AuthCallback"));
 
 // Context
 import { AuthProvider, useAuth } from "./context/AuthContext";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 export const API = `${BACKEND_URL}/api`;
+
+const RouteFallback = () => (
+  <div className="min-h-screen bg-[#FFFDF5] flex items-center justify-center">
+    <div className="neo-card text-center">
+      <div className="animate-spin w-12 h-12 border-4 border-[#0A0A0A] border-t-[#FF3B30] rounded-full mx-auto mb-4"></div>
+      <p className="font-bold text-lg">Loading...</p>
+    </div>
+  </div>
+);
 
 // Protected Route Component
 const ProtectedRoute = ({ children }) => {
@@ -35,7 +44,7 @@ const ProtectedRoute = ({ children }) => {
       hasChecked.current = true;
       return;
     }
-    
+
     if (!hasChecked.current && !loading) {
       hasChecked.current = true;
       if (!user) {
@@ -49,14 +58,7 @@ const ProtectedRoute = ({ children }) => {
   }, [user, loading, navigate, checkAuth, location.state]);
 
   if (loading) {
-    return (
-      <div className="min-h-screen bg-[#FFFDF5] flex items-center justify-center">
-        <div className="neo-card text-center">
-          <div className="animate-spin w-12 h-12 border-4 border-[#0A0A0A] border-t-[#FF3B30] rounded-full mx-auto mb-4"></div>
-          <p className="font-bold text-lg">Loading...</p>
-        </div>
-      </div>
-    );
+    return <RouteFallback />;
   }
 
   if (!user && !location.state?.user) {
@@ -69,26 +71,32 @@ const ProtectedRoute = ({ children }) => {
 // App Router with session_id detection
 function AppRouter() {
   const location = useLocation();
-  
+
   // CRITICAL: Check URL fragment for session_id synchronously during render
   // This prevents race conditions with ProtectedRoute
   if (location.hash?.includes('session_id=')) {
-    return <AuthCallback />;
+    return (
+      <Suspense fallback={<RouteFallback />}>
+        <AuthCallback />
+      </Suspense>
+    );
   }
 
   return (
-    <Routes>
-      <Route path="/" element={<Landing />} />
-      <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
-      <Route path="/courses" element={<ProtectedRoute><Courses /></ProtectedRoute>} />
-      <Route path="/course/:courseId" element={<ProtectedRoute><CourseDetail /></ProtectedRoute>} />
-      <Route path="/learn/:courseId" element={<ProtectedRoute><CoursePlayer /></ProtectedRoute>} />
-      <Route path="/learning-path" element={<ProtectedRoute><LearningPath /></ProtectedRoute>} />
-      <Route path="/discussions/:courseId" element={<ProtectedRoute><Discussions /></ProtectedRoute>} />
-      <Route path="/leaderboard" element={<ProtectedRoute><Leaderboard /></ProtectedRoute>} />
-      <Route path="/instructor" element={<ProtectedRoute><InstructorDashboard /></ProtectedRoute>} />
-      <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
-    </Routes>
+    <Suspense fallback={<RouteFallback />}>
+      <Routes>
+        <Route path="/" element={<Landing />} />
+        <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+        <Route path="/courses" element={<ProtectedRoute><Courses /></ProtectedRoute>} />
+        <Route path="/course/:courseId" element={<ProtectedRoute><CourseDetail /></ProtectedRoute>} />
+        <Route path="/learn/:courseId" element={<ProtectedRoute><CoursePlayer /></ProtectedRoute>} />
+        <Route path="/learning-path" element={<ProtectedRoute><LearningPath /></ProtectedRoute>} />
+        <Route path="/discussions/:courseId" element={<ProtectedRoute><Discussions /></ProtectedRoute>} />
+        <Route path="/leaderboard" element={<ProtectedRoute><Leaderboard /></ProtectedRoute>} />
+        <Route path="/instructor" element={<ProtectedRoute><InstructorDashboard /></ProtectedRoute>} />
+        <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
+      </Routes>
+    </Suspense>
   );
 }
 
