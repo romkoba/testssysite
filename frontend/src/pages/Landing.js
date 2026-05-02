@@ -47,7 +47,7 @@ const Landing = () => {
       name: "Sarah Chen",
       role: "Software Developer",
       image: "https://images.unsplash.com/photo-1612299273045-362a39972259?w=100",
-      quote: "LearnZero helped me transition into tech. The AI learning paths are amazing!"
+      quote: "EdInnie helped me transition into tech. The AI learning paths are amazing!"
     },
     {
       name: "Marcus Johnson",
@@ -66,7 +66,7 @@ const Landing = () => {
             <div className="w-10 h-10 bg-[#FF3B30] border-2 border-[#0A0A0A] rounded-lg flex items-center justify-center shadow-[2px_2px_0px_0px_#0A0A0A]">
               <BookOpen className="w-6 h-6 text-white" />
             </div>
-            <span className="font-['Outfit'] font-black text-2xl">LearnZero</span>
+            <span className="font-['Outfit'] font-black text-2xl">EdInnie</span>
           </div>
           <Button 
             onClick={handleLogin}
@@ -155,7 +155,7 @@ const Landing = () => {
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="font-['Outfit'] text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight mb-4">
-              Why Choose LearnZero?
+              Why Choose EdInnie?
             </h2>
             <p className="text-[#555555] max-w-2xl mx-auto">
               We combine cutting-edge AI with proven learning techniques to help you achieve your goals faster.
@@ -248,7 +248,7 @@ const Landing = () => {
               Ready to Start Learning?
             </h2>
             <p className="text-white/90 mb-8 max-w-lg mx-auto">
-              Join thousands of learners who are achieving their goals with LearnZero. It's free to get started!
+              Join thousands of learners who are achieving their goals with EdInnie. It's free to get started!
             </p>
             <Button 
               onClick={handleLogin}
@@ -269,10 +269,10 @@ const Landing = () => {
             <div className="w-8 h-8 bg-[#FF3B30] border-2 border-[#0A0A0A] rounded-lg flex items-center justify-center shadow-[2px_2px_0px_0px_#0A0A0A]">
               <BookOpen className="w-4 h-4 text-white" />
             </div>
-            <span className="font-['Outfit'] font-bold text-lg">LearnZero</span>
+            <span className="font-['Outfit'] font-bold text-lg">EdInnie</span>
           </div>
           <p className="text-[#555555] text-sm">
-            © 2026 LearnZero. Learn anything, from zero.
+            © 2026 EdInnie. Learn anything, from zero.
           </p>
         </div>
       </footer>

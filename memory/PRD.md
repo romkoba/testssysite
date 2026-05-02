@@ -1,4 +1,4 @@
-# LearnZero - EdTech Platform PRD
+# EdInnie - EdTech Platform PRD
 
 ## Original Problem Statement
 Ed tech startup which helps you learn anything from 0

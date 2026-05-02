@@ -115,7 +115,7 @@ const CourseDetail = () => {
             <div className="w-10 h-10 bg-[#FF3B30] border-2 border-[#0A0A0A] rounded-lg flex items-center justify-center shadow-[2px_2px_0px_0px_#0A0A0A]">
               <BookOpen className="w-6 h-6 text-white" />
             </div>
-            <span className="font-['Outfit'] font-black text-2xl hidden sm:inline">LearnZero</span>
+            <span className="font-['Outfit'] font-black text-2xl hidden sm:inline">EdInnie</span>
           </Link>
           <Button onClick={() => navigate('/courses')} className="neo-btn-outline">
             <ArrowLeft className="w-4 h-4 mr-2" /> All Courses

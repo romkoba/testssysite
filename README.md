@@ -1,4 +1,4 @@
-# LearnZero
+# EdInnie
 
 AI-powered ed-tech platform: personalized learning paths, gamified progress (XP, badges, streaks), instructor tooling and discussion forums.
 
@@ -85,14 +85,14 @@ A production-ready [Dockerfile](backend/Dockerfile) is provided. Build & run:
 cd backend
 docker build \
   --build-arg EMERGENT_INDEX=<emergent-index-url> \
-  -t learnzero-api .
+  -t edinnie-api .
 
 docker run --rm -p 8000:8000 \
   -e MONGO_URL=mongodb://host.docker.internal:27017 \
-  -e DB_NAME=learnzero \
+  -e DB_NAME=edinnie \
   -e CORS_ORIGINS=https://your-site.netlify.app,http://localhost:3000 \
   -e EMERGENT_LLM_KEY=... \
-  learnzero-api
+  edinnie-api
 ```
 
 Most PaaS providers (Fly.io, Render, Railway, Cloud Run) just need the
@@ -102,8 +102,8 @@ Most PaaS providers (Fly.io, Render, Railway, Cloud Run) just need the
 
 ```bash
 cd backend
-fly launch --no-deploy --name learnzero-api
-fly secrets set MONGO_URL=... DB_NAME=learnzero CORS_ORIGINS=... EMERGENT_LLM_KEY=...
+fly launch --no-deploy --name edinnie-api
+fly secrets set MONGO_URL=... DB_NAME=edinnie CORS_ORIGINS=... EMERGENT_LLM_KEY=...
 fly deploy
 ```
 

@@ -76,8 +76,13 @@ code {
 }
 
 /* Neo-Brutalist Components */
+/* `bg-white` is the default card background, but allow callers to override it
+   with an explicit bg-[...] utility (e.g. `neo-card bg-[#FF3B30]`).           */
+.neo-card:not([class*=" bg-"]):not([class^="bg-"]) {
+  @apply bg-white;
+}
 .neo-card {
-  @apply bg-white border-2 border-[#0A0A0A] rounded-lg p-6;
+  @apply border-2 border-[#0A0A0A] rounded-lg p-6;
   box-shadow: 4px 4px 0px 0px #0A0A0A;
 }
 
