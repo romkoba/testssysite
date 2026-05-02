@@ -692,7 +692,7 @@ async def seed_data():
         {
             "course_id": "course_python101",
             "instructor_id": "system",
-            "instructor_name": "LearnZero Team",
+            "instructor_name": "EdInnie Team",
             "title": "Python from Zero to Hero",
             "description": "Master Python programming from absolute basics to advanced concepts. Build real projects and become job-ready.",
             "category": "Programming",
@@ -715,7 +715,7 @@ async def seed_data():
         {
             "course_id": "course_webdev101",
             "instructor_id": "system",
-            "instructor_name": "LearnZero Team",
+            "instructor_name": "EdInnie Team",
             "title": "Web Development Fundamentals",
             "description": "Build beautiful, responsive websites from scratch using HTML, CSS, and JavaScript.",
             "category": "Web Development",
@@ -737,7 +737,7 @@ async def seed_data():
         {
             "course_id": "course_datascience",
             "instructor_id": "system",
-            "instructor_name": "LearnZero Team",
+            "instructor_name": "EdInnie Team",
             "title": "Data Science Essentials",
             "description": "Learn data analysis, visualization, and machine learning basics with Python.",
             "category": "Data Science",
@@ -755,7 +755,7 @@ async def seed_data():
         {
             "course_id": "course_design",
             "instructor_id": "system",
-            "instructor_name": "LearnZero Team",
+            "instructor_name": "EdInnie Team",
             "title": "UI/UX Design Principles",
             "description": "Master the art of creating user-friendly and beautiful digital experiences.",
             "category": "Design",
@@ -783,17 +783,29 @@ async def seed_data():
 
 @api_router.get("/")
 async def root():
-    return {"message": "LearnZero API", "version": "1.0.0"}
+    return {"message": "EdInnie API", "version": "1.0.0"}
 
 app.include_router(api_router)
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_credentials=True,
-    allow_origins=["*"],
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+# CORS: when credentials are sent, browsers reject `*` origins, so we read an
+# explicit allowlist from CORS_ORIGINS (comma-separated) and fall back to a
+# wildcard regex only when explicitly enabled via CORS_ALLOW_ALL=true (dev only).
+_cors_origins_env = os.environ.get("CORS_ORIGINS", "")
+allowed_origins = [o.strip() for o in _cors_origins_env.split(",") if o.strip()]
+allow_all = os.environ.get("CORS_ALLOW_ALL", "false").lower() == "true"
+
+cors_kwargs = {
+    "allow_credentials": True,
+    "allow_methods": ["*"],
+    "allow_headers": ["*"],
+}
+if allow_all:
+    # Permissive dev-mode: any origin is reflected, credentials allowed.
+    cors_kwargs["allow_origin_regex"] = ".*"
+else:
+    cors_kwargs["allow_origins"] = allowed_origins or ["http://localhost:3000"]
+
+app.add_middleware(CORSMiddleware, **cors_kwargs)
 
 @app.on_event("shutdown")
 async def shutdown_db_client():

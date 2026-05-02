@@ -51,7 +51,7 @@ const Profile = () => {
 
   const getBadgeInfo = (badge) => {
     const badges = {
-      newcomer: { icon: <Star className="w-5 h-5" />, label: 'Newcomer', color: 'bg-[#E6F0FF]', desc: 'Joined LearnZero' },
+      newcomer: { icon: <Star className="w-5 h-5" />, label: 'Newcomer', color: 'bg-[#E6F0FF]', desc: 'Joined EdInnie' },
       week_warrior: { icon: <Flame className="w-5 h-5" />, label: '7 Day Streak', color: 'bg-[#FFD60A]', desc: 'Learned 7 days in a row' },
       month_master: { icon: <Trophy className="w-5 h-5" />, label: '30 Day Streak', color: 'bg-[#FF3B30] text-white', desc: 'Learned 30 days in a row' },
       perfect_score: { icon: <Award className="w-5 h-5" />, label: 'Perfect Score', color: 'bg-[#00C853] text-white', desc: 'Scored 100% on a quiz' },
@@ -88,7 +88,7 @@ const Profile = () => {
             <div className="w-10 h-10 bg-[#FF3B30] border-2 border-[#0A0A0A] rounded-lg flex items-center justify-center shadow-[2px_2px_0px_0px_#0A0A0A]">
               <BookOpen className="w-6 h-6 text-white" />
             </div>
-            <span className="font-['Outfit'] font-black text-2xl hidden sm:inline">LearnZero</span>
+            <span className="font-['Outfit'] font-black text-2xl hidden sm:inline">EdInnie</span>
           </Link>
           <Button onClick={() => navigate('/dashboard')} className="neo-btn-outline">
             <ArrowLeft className="w-4 h-4 mr-2" /> Dashboard

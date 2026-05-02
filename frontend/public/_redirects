@@ -1,0 +1,4 @@
+# Netlify SPA fallback (also enforced by netlify.toml; this file ensures the
+# fallback is present in the published build directory even if netlify.toml is
+# ignored by another platform).
+/*    /index.html   200

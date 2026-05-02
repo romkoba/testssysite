@@ -1,4 +1,4 @@
-# LearnZero - EdTech Platform PRD
+# EdInnie - EdTech Platform PRD
 
 ## Original Problem Statement
 Ed tech startup which helps you learn anything from 0
@@ -75,11 +75,11 @@ Ed tech startup which helps you learn anything from 0
 4 sample courses: Python from Zero to Hero, Web Development Fundamentals, Data Science Essentials, UI/UX Design Principles
 
 ## Deployment Status
-✅ Ready for Emergent deployment (verified Feb 2026)
-- No hardcoded secrets
-- All env vars externalized
-- CORS configured
-- Auth uses window.location.origin (no hardcoded URLs)
+- Frontend: static SPA → Netlify (see `netlify.toml`)
+- Backend: Docker container → any container host (Fly.io / Render / Railway / Cloud Run)
+- No hardcoded secrets; env vars externalised
+- CORS configured via `CORS_ORIGINS` allowlist
+- Auth uses `window.location.origin` (no hardcoded redirect URLs)
 
 ## Backlog (Next Phases)
 

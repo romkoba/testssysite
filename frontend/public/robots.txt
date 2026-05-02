@@ -1,0 +1,7 @@
+# Allow all crawlers
+User-agent: *
+Allow: /
+
+# Block backend API path on the SPA host (it's served via redirect/proxy and
+# returns JSON, not crawlable HTML)
+Disallow: /api/
