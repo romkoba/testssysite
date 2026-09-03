@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "ports": {"preview": 3000, "additional": {}},
+  "scripts": {
+    "setup": {"enabled": true, "command": "cd frontend && yarn install && cd ../backend && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt"},
+    "run": {"enabled": true, "command": "cd backend && (.venv/bin/uvicorn server:app --host 0.0.0.0 --port 8001 > ../backend.log 2>&1 &) ; cd ../frontend && BROWSER=none PORT=3000 yarn start"},
+    "archive": {"enabled": true, "command": null},
+    "check": {"enabled": true, "command": null}
+  },
+  "mcpServers": []
+}

@@ -1,283 +1,792 @@
-import { BookOpen, Trophy, Zap, Users, Star, ArrowRight, Play, CheckCircle } from 'lucide-react';
-import { Button } from '../components/ui/button';
+import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import {
+  Activity,
+  ArrowRight,
+  Building2,
+  CheckCircle2,
+  HandHeart,
+  Heart,
+  Landmark,
+  LineChart,
+  Lock,
+  MapPin,
+  Menu,
+  ShieldCheck,
+  Stethoscope,
+  Users,
+  Vibrate,
+  Watch,
+  X,
+} from "lucide-react";
 
-const Landing = () => {
-  // REMINDER: DO NOT HARDCODE THE URL, OR ADD ANY FALLBACKS OR REDIRECT URLS, THIS BREAKS THE AUTH
-  const handleLogin = () => {
-    const redirectUrl = window.location.origin + '/dashboard';
-    window.location.href = `https://auth.emergentagent.com/?redirect=${encodeURIComponent(redirectUrl)}`;
-  };
+const API = process.env.REACT_APP_BACKEND_URL
+  ? `${process.env.REACT_APP_BACKEND_URL}/api`
+  : "/api";
 
-  const features = [
-    {
-      icon: <Zap className="w-8 h-8" />,
-      title: "AI-Powered Learning",
-      description: "Get personalized learning paths tailored to your goals and pace",
-      color: "bg-[#FFD60A]"
-    },
-    {
-      icon: <Trophy className="w-8 h-8" />,
-      title: "Gamified Experience",
-      description: "Earn XP, badges, and climb the leaderboard as you learn",
-      color: "bg-[#FF3B30]"
-    },
-    {
-      icon: <BookOpen className="w-8 h-8" />,
-      title: "Learn Anything",
-      description: "From programming to design, data science to business",
-      color: "bg-[#00C853]"
-    },
-    {
-      icon: <Users className="w-8 h-8" />,
-      title: "Community",
-      description: "Connect with learners and instructors worldwide",
-      color: "bg-[#7A00F4]"
-    }
-  ];
+const NAV = [
+  { href: "#problem", label: "Проблема" },
+  { href: "#how", label: "Як це працює" },
+  { href: "#features", label: "Функції" },
+  { href: "#for", label: "Для кого" },
+  { href: "#model", label: "Модель" },
+  { href: "#roadmap", label: "Роадмап" },
+  { href: "#faq", label: "FAQ" },
+];
 
-  const stats = [
-    { value: "50K+", label: "Active Learners" },
-    { value: "200+", label: "Courses" },
-    { value: "95%", label: "Completion Rate" },
-    { value: "4.9", label: "Average Rating" }
-  ];
+const SEGMENTS = [
+  { value: "player", label: "Я гравець і хочу кинути" },
+  { value: "relative", label: "Я родич / близька людина" },
+  { value: "clinician", label: "Клініка / терапевт" },
+  { value: "operator", label: "Оператор / регулятор" },
+  { value: "investor", label: "Інвестор / грантова комісія" },
+];
 
-  const testimonials = [
-    {
-      name: "Sarah Chen",
-      role: "Software Developer",
-      image: "https://images.unsplash.com/photo-1612299273045-362a39972259?w=100",
-      quote: "LearnZero helped me transition into tech. The AI learning paths are amazing!"
-    },
-    {
-      name: "Marcus Johnson",
-      role: "Data Analyst",
-      image: "https://images.unsplash.com/photo-1601348952780-d58c09dc0d4a?w=100",
-      quote: "The gamification keeps me motivated. I've been on a 45-day streak!"
-    }
-  ];
-
+function Header() {
+  const [open, setOpen] = useState(false);
   return (
-    <div className="min-h-screen bg-[#FFFDF5]">
-      {/* Navigation */}
-      <nav className="sticky top-0 z-50 bg-[#FFFDF5] border-b-2 border-[#0A0A0A] px-6 py-4" data-testid="nav-header">
-        <div className="max-w-7xl mx-auto flex justify-between items-center">
-          <div className="flex items-center gap-2">
-            <div className="w-10 h-10 bg-[#FF3B30] border-2 border-[#0A0A0A] rounded-lg flex items-center justify-center shadow-[2px_2px_0px_0px_#0A0A0A]">
-              <BookOpen className="w-6 h-6 text-white" />
-            </div>
-            <span className="font-['Outfit'] font-black text-2xl">LearnZero</span>
-          </div>
-          <Button 
-            onClick={handleLogin}
-            className="neo-btn-primary"
-            data-testid="login-btn"
+    <header className="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-border">
+      <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+        <a href="#top" className="flex items-center gap-2 font-bold text-lg" data-testid="logo">
+          <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-primary text-primary-foreground">
+            <Watch className="w-5 h-5" />
+          </span>
+          StopBet&nbsp;Band
+        </a>
+        <nav className="hidden lg:flex items-center gap-6 text-sm text-muted-foreground">
+          {NAV.map((item) => (
+            <a key={item.href} href={item.href} className="hover:text-foreground transition-colors">
+              {item.label}
+            </a>
+          ))}
+        </nav>
+        <div className="flex items-center gap-3">
+          <a href="#waitlist" className="hidden sm:block">
+            <Button data-testid="cta-preorder">Передзамовити</Button>
+          </a>
+          <button
+            className="lg:hidden p-2"
+            onClick={() => setOpen(!open)}
+            aria-label="Меню"
+            data-testid="menu-toggle"
           >
-            Start Learning
-          </Button>
+            {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
         </div>
-      </nav>
+      </div>
+      {open && (
+        <nav className="lg:hidden border-t border-border bg-white px-6 py-4 flex flex-col gap-3 text-sm">
+          {NAV.map((item) => (
+            <a key={item.href} href={item.href} onClick={() => setOpen(false)}>
+              {item.label}
+            </a>
+          ))}
+          <a href="#waitlist" onClick={() => setOpen(false)} className="font-semibold text-primary">
+            Передзамовити
+          </a>
+        </nav>
+      )}
+    </header>
+  );
+}
 
-      {/* Hero Section */}
-      <section className="relative py-20 px-6 overflow-hidden">
-        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
-          <div className="text-left">
-            <div className="neo-badge mb-6" data-testid="hero-badge">
-              <Star className="w-4 h-4 mr-2" />
-              AI-Powered Education
-            </div>
-            <h1 className="font-['Outfit'] text-4xl sm:text-5xl lg:text-6xl font-black tracking-tighter mb-6" data-testid="hero-title">
-              Learn{" "}
-              <span className="text-[#FF3B30]">Anything</span>
-              <br />
-              From Zero
-            </h1>
-            <p className="text-lg text-[#333333] mb-8 max-w-lg leading-relaxed">
-              Master new skills with AI-generated personalized learning paths, gamified progress tracking, and a supportive community. Start your journey today.
-            </p>
-            <div className="flex flex-wrap gap-4">
-              <Button 
-                onClick={handleLogin}
-                className="neo-btn-primary text-lg"
-                data-testid="get-started-btn"
-              >
-                Get Started Free
-                <ArrowRight className="ml-2 w-5 h-5" />
-              </Button>
-              <Button 
-                className="neo-btn-outline text-lg"
-                data-testid="watch-demo-btn"
-              >
-                <Play className="mr-2 w-5 h-5" />
-                Watch Demo
-              </Button>
-            </div>
-            
-            {/* Quick Stats */}
-            <div className="flex flex-wrap gap-8 mt-12">
-              {stats.map((stat, i) => (
-                <div key={i} className="text-left">
-                  <div className="font-['Outfit'] text-3xl font-black text-[#0A0A0A]">{stat.value}</div>
-                  <div className="text-sm text-[#555555]">{stat.label}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Hero Image */}
-          <div className="relative">
-            <div className="neo-card p-0 overflow-hidden animate-float">
-              <img 
-                src="https://images.unsplash.com/photo-1751644332113-2004a1b143f1?crop=entropy&cs=srgb&fm=jpg&q=85&w=600"
-                alt="Creative learning"
-                className="w-full h-auto"
+function BraceletMock() {
+  return (
+    <div className="relative mx-auto w-64 sm:w-72" aria-hidden="true">
+      <div className="mx-auto w-40 sm:w-44">
+        <div className="h-16 rounded-t-[2rem] bg-gradient-to-b from-[#0c3a2c] to-[#0B1F1A]" />
+        <div className="relative rounded-[2.5rem] bg-[#0B1F1A] p-5 shadow-2xl border border-white/10">
+          <div className="rounded-2xl bg-[#10291f] px-4 py-6 text-center">
+            <p className="text-[10px] uppercase tracking-[0.2em] text-emerald-300/70">Пульс · HRV</p>
+            <svg viewBox="0 0 120 36" className="w-full h-9 my-2">
+              <polyline
+                className="pulse-line"
+                fill="none"
+                stroke="#34d399"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                points="0,22 18,22 26,22 32,8 40,32 48,14 54,22 72,22 80,22 86,10 94,30 102,16 108,22 120,22"
               />
-            </div>
-            {/* Floating badges */}
-            <div className="absolute -top-4 -right-4 neo-card p-4 animate-pulse-glow">
-              <div className="flex items-center gap-2">
-                <Zap className="w-6 h-6 text-[#FFD60A]" />
-                <span className="font-bold">+50 XP</span>
-              </div>
-            </div>
-            <div className="absolute -bottom-4 -left-4 neo-card p-4 bg-[#00C853] text-white">
-              <div className="flex items-center gap-2">
-                <CheckCircle className="w-6 h-6" />
-                <span className="font-bold">Lesson Complete!</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Features Section */}
-      <section className="py-20 px-6 bg-[#E6F0FF] border-y-2 border-[#0A0A0A]" data-testid="features-section">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="font-['Outfit'] text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight mb-4">
-              Why Choose LearnZero?
-            </h2>
-            <p className="text-[#555555] max-w-2xl mx-auto">
-              We combine cutting-edge AI with proven learning techniques to help you achieve your goals faster.
+            </svg>
+            <p className="text-2xl font-bold text-white">
+              72 <span className="text-xs font-normal text-emerald-300/70">уд/хв</span>
             </p>
+            <p className="mt-1 text-[11px] text-emerald-200/80">Ризик пориву: низький</p>
           </div>
-          
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {features.map((feature, i) => (
-              <div 
-                key={i} 
-                className="neo-card-interactive"
-                data-testid={`feature-card-${i}`}
-              >
-                <div className={`w-14 h-14 ${feature.color} border-2 border-[#0A0A0A] rounded-lg flex items-center justify-center mb-4 shadow-[2px_2px_0px_0px_#0A0A0A]`}>
-                  {feature.icon}
-                </div>
-                <h3 className="font-['Outfit'] text-xl font-bold mb-2">{feature.title}</h3>
-                <p className="text-[#555555]">{feature.description}</p>
-              </div>
-            ))}
-          </div>
+          <div className="absolute -right-1 top-1/2 h-8 w-1.5 -translate-y-1/2 rounded bg-emerald-400/60" />
         </div>
-      </section>
-
-      {/* How It Works */}
-      <section className="py-20 px-6" data-testid="how-it-works-section">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="font-['Outfit'] text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight mb-4">
-              How It Works
-            </h2>
-          </div>
-          
-          <div className="grid md:grid-cols-3 gap-8">
-            {[
-              { step: "01", title: "Pick a Topic", desc: "Tell us what you want to learn - from Python to Photography." },
-              { step: "02", title: "Get Your Path", desc: "Our AI creates a personalized curriculum just for you." },
-              { step: "03", title: "Learn & Level Up", desc: "Complete lessons, earn XP, and unlock achievements." }
-            ].map((item, i) => (
-              <div key={i} className="text-left">
-                <div className="font-['Outfit'] text-6xl font-black text-[#E5E5E5] mb-4">{item.step}</div>
-                <h3 className="font-['Outfit'] text-xl font-bold mb-2">{item.title}</h3>
-                <p className="text-[#555555]">{item.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Testimonials */}
-      <section className="py-20 px-6 bg-[#F0E6FF] border-y-2 border-[#0A0A0A]" data-testid="testimonials-section">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="font-['Outfit'] text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight mb-4">
-              Loved by Learners
-            </h2>
-          </div>
-          
-          <div className="grid md:grid-cols-2 gap-8">
-            {testimonials.map((t, i) => (
-              <div key={i} className="neo-card">
-                <div className="flex items-center gap-4 mb-4">
-                  <img 
-                    src={t.image} 
-                    alt={t.name}
-                    className="w-14 h-14 rounded-full border-2 border-[#0A0A0A] object-cover"
-                  />
-                  <div>
-                    <div className="font-['Outfit'] font-bold">{t.name}</div>
-                    <div className="text-sm text-[#555555]">{t.role}</div>
-                  </div>
-                </div>
-                <p className="text-[#333333] italic">"{t.quote}"</p>
-                <div className="flex gap-1 mt-4">
-                  {[...Array(5)].map((_, j) => (
-                    <Star key={j} className="w-5 h-5 fill-[#FFD60A] text-[#FFD60A]" />
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="py-20 px-6" data-testid="cta-section">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="neo-card bg-[#FF3B30] text-white p-12">
-            <h2 className="font-['Outfit'] text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight mb-4">
-              Ready to Start Learning?
-            </h2>
-            <p className="text-white/90 mb-8 max-w-lg mx-auto">
-              Join thousands of learners who are achieving their goals with LearnZero. It's free to get started!
-            </p>
-            <Button 
-              onClick={handleLogin}
-              className="neo-btn-secondary text-lg"
-              data-testid="cta-btn"
-            >
-              Get Started Now
-              <ArrowRight className="ml-2 w-5 h-5" />
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="py-12 px-6 border-t-2 border-[#0A0A0A]" data-testid="footer">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-[#FF3B30] border-2 border-[#0A0A0A] rounded-lg flex items-center justify-center shadow-[2px_2px_0px_0px_#0A0A0A]">
-              <BookOpen className="w-4 h-4 text-white" />
-            </div>
-            <span className="font-['Outfit'] font-bold text-lg">LearnZero</span>
-          </div>
-          <p className="text-[#555555] text-sm">
-            © 2026 LearnZero. Learn anything, from zero.
-          </p>
-        </div>
-      </footer>
+        <div className="h-16 rounded-b-[2rem] bg-gradient-to-b from-[#0B1F1A] to-[#0c3a2c]" />
+      </div>
+      <div className="absolute -left-6 top-6 rounded-lg bg-white shadow-lg border border-border px-3 py-2 text-xs font-semibold flex items-center gap-1.5">
+        <MapPin className="w-3.5 h-3.5 text-primary" /> Геофенсинг
+      </div>
+      <div className="absolute -right-4 bottom-10 rounded-lg bg-white shadow-lg border border-border px-3 py-2 text-xs font-semibold flex items-center gap-1.5">
+        <Activity className="w-3.5 h-3.5 text-primary" /> EDA-сенсор
+      </div>
     </div>
   );
-};
+}
 
-export default Landing;
+function Hero({ count }) {
+  return (
+    <section id="top" className="bg-gradient-to-b from-[#ECF7F2] to-white">
+      <div className="max-w-6xl mx-auto px-6 py-16 lg:py-24 grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <span className="inline-flex items-center gap-2 rounded-full bg-secondary text-secondary-foreground px-4 py-1.5 text-xs font-semibold uppercase tracking-wider">
+            Wellness-пристрій · MVP-етап
+          </span>
+          <h1 className="mt-6 text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.05]">
+            Браслет, який зупиняє порив грати
+          </h1>
+          <p className="mt-6 text-lg text-muted-foreground leading-relaxed max-w-xl">
+            StopBet Band розпізнає фізіологічні ознаки азартного потягу та втручається за секунди
+            до ставки: вібрацією, дихальною вправою і сигналом людині, якій ви довіряєте.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-4">
+            <a href="#waitlist">
+              <Button size="lg" data-testid="hero-cta-preorder">
+                Залишити передзамовлення — $199
+                <ArrowRight className="w-4 h-4 ml-2" />
+              </Button>
+            </a>
+            <a href="#for">
+              <Button size="lg" variant="outline" data-testid="hero-cta-b2b">
+                Для клінік і партнерів
+              </Button>
+            </a>
+          </div>
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
+            <span className="flex items-center gap-1.5">
+              <Users className="w-4 h-4 text-primary" />
+              <strong className="text-foreground" data-testid="waitlist-counter">{count}</strong>&nbsp;у списку очікування
+            </span>
+            <span className="flex items-center gap-1.5">
+              <Lock className="w-4 h-4 text-primary" /> Дані не продаються
+            </span>
+          </div>
+        </div>
+        <BraceletMock />
+      </div>
+    </section>
+  );
+}
+
+const STATS = [
+  {
+    value: "1–3%",
+    label: "дорослих — проблемні гравці, ще 5–8% у групі ризику",
+    source: "ВООЗ, ICD-11",
+  },
+  {
+    value: "31%",
+    label: "звернень на гарячі лінії — через онлайн-гемблінг (рік тому — 23%)",
+    source: "NCPG, 2025",
+  },
+  {
+    value: "73%",
+    label: "звернень за допомогою мотивовані фінансовою руїною",
+    source: "NCPG, 2025",
+  },
+  {
+    value: "$4.2 млрд",
+    label: "прогноз ринку responsible-gaming рішень до 2032 (CAGR 12.7%)",
+    source: "360iResearch, 2026",
+  },
+];
+
+function Problem() {
+  return (
+    <section id="problem" className="max-w-6xl mx-auto px-6 py-16 lg:py-24">
+      <p className="text-sm uppercase tracking-[0.2em] font-semibold text-primary">Проблема</p>
+      <h2 className="mt-3 text-3xl lg:text-4xl font-bold tracking-tight max-w-2xl">
+        Казино переїхало в кишеню. Бар'єри — ні
+      </h2>
+      <p className="mt-4 text-muted-foreground max-w-3xl leading-relaxed">
+        Існуючі інструменти — GamStop, Gamban, BetBlocker — це лише софт, який обходиться новим
+        пристроєм чи акаунтом за п'ять хвилин. Момент пориву залишається нічим не прикритим:
+        між думкою «ще одна ставка» і списанням грошей проходять секунди.
+      </p>
+      <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {STATS.map((s) => (
+          <div key={s.value} className="rounded-2xl border border-border bg-card p-6">
+            <p className="text-3xl font-black text-primary">{s.value}</p>
+            <p className="mt-2 text-sm text-muted-foreground leading-snug">{s.label}</p>
+            <p className="mt-3 text-xs text-muted-foreground/70">Джерело: {s.source}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+const STEPS = [
+  {
+    icon: Activity,
+    title: "1. Виявлення",
+    text: "Сенсори пульсу (HRV) і електродермальної активності (EDA) помічають патерн азартного збудження. GPS розпізнає наближення до казино чи букмекерського пункту.",
+  },
+  {
+    icon: Vibrate,
+    title: "2. Втручання",
+    text: "Віброімпульс перериває автоматичну реакцію, на екрані — дихальна вправа і 15-хвилинний таймер охолодження. Опційно — м'який аверсивний стимул (лише opt-in).",
+  },
+  {
+    icon: ShieldCheck,
+    title: "3. Блокування",
+    text: "Компаньйон-застосунок у момент спайку стресу тимчасово блокує гемблінг-застосунки та сайти на телефоні.",
+  },
+  {
+    icon: Users,
+    title: "4. Підтримка",
+    text: "Довірена людина або терапевт отримує сигнал при рецидиві чи знятті браслета — модель «спонсора», як у програмах анонімних гравців.",
+  },
+];
+
+function HowItWorks() {
+  return (
+    <section id="how" className="bg-[#ECF7F2]">
+      <div className="max-w-6xl mx-auto px-6 py-16 lg:py-24">
+        <p className="text-sm uppercase tracking-[0.2em] font-semibold text-primary">Рішення</p>
+        <h2 className="mt-3 text-3xl lg:text-4xl font-bold tracking-tight">Як це працює</h2>
+        <div className="mt-10 grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {STEPS.map((s) => (
+            <div key={s.title} className="rounded-2xl bg-white border border-border p-6">
+              <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-secondary text-primary">
+                <s.icon className="w-5 h-5" />
+              </span>
+              <h3 className="mt-4 text-lg font-bold">{s.title}</h3>
+              <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{s.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const FEATURES = [
+  {
+    icon: Activity,
+    title: "Біометрична детекція",
+    text: "ML-модель на сигналах HRV + EDA вчиться розпізнавати саме ваш патерн потягу.",
+  },
+  {
+    icon: MapPin,
+    title: "Геофенсинг",
+    text: "База казино, букмекерських пунктів та ігрових зон. Превентивний сигнал до входу.",
+  },
+  {
+    icon: Vibrate,
+    title: "Інтервенція в реальному часі",
+    text: "Вібрація, дихальні вправи, таймер охолодження, опційний аверсивний стимул.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Блокування контенту",
+    text: "Синхронізація з телефоном: гемблінг-застосунки і сайти недоступні в момент ризику.",
+  },
+  {
+    icon: Users,
+    title: "Коло підтримки",
+    text: "Дружина, друг чи терапевт — у контурі. Датчик зняття браслета захищає від «тихого» рецидиву.",
+  },
+  {
+    icon: LineChart,
+    title: "Звіти для терапевта",
+    text: "Дашборд прогресу, тригери, динаміка — дані, яких сьогодні не має жодна клініка.",
+  },
+];
+
+function Features() {
+  return (
+    <section id="features" className="max-w-6xl mx-auto px-6 py-16 lg:py-24">
+      <p className="text-sm uppercase tracking-[0.2em] font-semibold text-primary">Продукт</p>
+      <h2 className="mt-3 text-3xl lg:text-4xl font-bold tracking-tight">Функції браслета</h2>
+      <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {FEATURES.map((f) => (
+          <div
+            key={f.title}
+            className="rounded-2xl border border-border bg-card p-6 hover:shadow-lg transition-shadow"
+          >
+            <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-secondary text-primary">
+              <f.icon className="w-5 h-5" />
+            </span>
+            <h3 className="mt-4 text-lg font-bold">{f.title}</h3>
+            <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{f.text}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+const AUDIENCES = [
+  {
+    icon: HandHeart,
+    title: "Гравцям",
+    text: "Фізичний «якір тверезості» на зап'ясті: бар'єр у момент пориву, коли сила волі вже програє хімії мозку.",
+  },
+  {
+    icon: Heart,
+    title: "Родинам",
+    text: "Спосіб допомогти близькій людині без тотального контролю: сигнал приходить тільки в момент реального ризику.",
+  },
+  {
+    icon: Stethoscope,
+    title: "Клінікам і терапевтам",
+    text: "Об'єктивні дані між сесіями: коли виникає потяг, що його тригерить, чи працює терапія.",
+  },
+  {
+    icon: Landmark,
+    title: "Операторам і регуляторам",
+    text: "White-label програма відповідальної гри: вимірний захист гравців замість декларацій у звітах.",
+  },
+];
+
+function Audiences() {
+  return (
+    <section id="for" className="bg-[#0B1F1A] text-white">
+      <div className="max-w-6xl mx-auto px-6 py-16 lg:py-24">
+        <p className="text-sm uppercase tracking-[0.2em] font-semibold text-emerald-300">Аудиторія</p>
+        <h2 className="mt-3 text-3xl lg:text-4xl font-bold tracking-tight">Для кого цей продукт</h2>
+        <div className="mt-10 grid sm:grid-cols-2 gap-6">
+          {AUDIENCES.map((a) => (
+            <div key={a.title} className="rounded-2xl bg-white/5 border border-white/10 p-6">
+              <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-emerald-400/15 text-emerald-300">
+                <a.icon className="w-5 h-5" />
+              </span>
+              <h3 className="mt-4 text-lg font-bold">{a.title}</h3>
+              <p className="mt-2 text-sm text-emerald-100/70 leading-relaxed">{a.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Model() {
+  return (
+    <section id="model" className="max-w-6xl mx-auto px-6 py-16 lg:py-24">
+      <p className="text-sm uppercase tracking-[0.2em] font-semibold text-primary">Бізнес-модель</p>
+      <h2 className="mt-3 text-3xl lg:text-4xl font-bold tracking-tight">Як стартап заробляє</h2>
+      <div className="mt-10 grid md:grid-cols-3 gap-6">
+        <div className="rounded-2xl border border-border bg-card p-6">
+          <p className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">Пристрій</p>
+          <p className="mt-2 text-4xl font-black">$199</p>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Разова покупка браслета. Цільова маржа заліза — 55–60%.
+          </p>
+        </div>
+        <div className="rounded-2xl border-2 border-primary bg-card p-6 relative">
+          <span className="absolute -top-3 left-6 rounded-full bg-primary text-primary-foreground px-3 py-0.5 text-xs font-bold">
+            Основний потік
+          </span>
+          <p className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">Підписка</p>
+          <p className="mt-2 text-4xl font-black">
+            $9.99<span className="text-base font-normal text-muted-foreground">/міс</span>
+          </p>
+          <p className="mt-2 text-sm text-muted-foreground">
+            ML-детекція, коло підтримки, звіти, оновлення бази геозон.
+          </p>
+        </div>
+        <div className="rounded-2xl border border-border bg-card p-6">
+          <p className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">B2B / B2G</p>
+          <p className="mt-2 text-4xl font-black">$50k+</p>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Ліцензії для клінік, white-label для операторів, програми регуляторів і страхових.
+          </p>
+        </div>
+      </div>
+      <p className="mt-6 text-sm text-muted-foreground">
+        Цільовий LTV на користувача — $330–450 (пристрій + у середньому 14 місяців підписки).
+      </p>
+    </section>
+  );
+}
+
+const PHASES = [
+  {
+    phase: "Етап 0 · зараз",
+    title: "Валідація",
+    text: "Інтерв'ю з гравцями, родинами й терапевтами. Список очікування. Грантові заявки: Ukrainian Startup Fund, Seeds of Bravery.",
+  },
+  {
+    phase: "Етап 1 · 0–6 міс",
+    title: "Софт-MVP",
+    text: "Застосунок для Wear OS / Apple Watch на наявних сенсорах годинників: геофенсинг, втручання, коло підтримки. Без власного заліза.",
+  },
+  {
+    phase: "Етап 2 · 6–12 міс",
+    title: "Краудфандинг + пілот",
+    text: "Кампанія на Indiegogo і клінічний пілот 50–100 користувачів із 2–3 клініками. Збір датасету фізіології потягу.",
+  },
+  {
+    phase: "Етап 3 · 12–24 міс",
+    title: "Власний браслет",
+    text: "Залізо на nRF52: PPG + EDA + GPS, датчик зняття. Клінічне дослідження ефективності.",
+  },
+  {
+    phase: "Етап 4 · 24+ міс",
+    title: "B2G-масштабування",
+    text: "Регулятори, страхові, white-label для операторів. Гранти EIC Accelerator до €2.5 млн.",
+  },
+];
+
+function Roadmap() {
+  return (
+    <section id="roadmap" className="bg-[#ECF7F2]">
+      <div className="max-w-6xl mx-auto px-6 py-16 lg:py-24">
+        <p className="text-sm uppercase tracking-[0.2em] font-semibold text-primary">План</p>
+        <h2 className="mt-3 text-3xl lg:text-4xl font-bold tracking-tight">Дорожня карта</h2>
+        <div className="mt-10 space-y-4">
+          {PHASES.map((p) => (
+            <div
+              key={p.phase}
+              className="rounded-2xl bg-white border border-border p-6 grid sm:grid-cols-[200px_1fr] gap-2 sm:gap-6"
+            >
+              <p className="text-sm font-bold text-primary">{p.phase}</p>
+              <div>
+                <h3 className="text-lg font-bold">{p.title}</h3>
+                <p className="mt-1 text-sm text-muted-foreground leading-relaxed">{p.text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Grants({ count }) {
+  return (
+    <section id="grants" className="max-w-6xl mx-auto px-6 py-16 lg:py-24">
+      <div className="rounded-3xl bg-[#0B1F1A] text-white p-8 lg:p-12 grid lg:grid-cols-2 gap-10">
+        <div>
+          <p className="text-sm uppercase tracking-[0.2em] font-semibold text-emerald-300">
+            Для грантодавців
+          </p>
+          <h2 className="mt-3 text-3xl font-bold tracking-tight">Прозорість замість обіцянок</h2>
+          <p className="mt-4 text-emerald-100/70 leading-relaxed">
+            Ми готуємо заявки до Ukrainian Startup Fund, Seeds of Bravery та EIC. Кожен показник,
+            який ми вказуємо в заявках, відкрито зібраний на цьому сайті.
+          </p>
+          <div className="mt-6 flex items-center gap-3">
+            <Building2 className="w-5 h-5 text-emerald-300" />
+            <a href="mailto:hello@stopbet.band" className="underline underline-offset-4 hover:text-emerald-300">
+              hello@stopbet.band
+            </a>
+          </div>
+        </div>
+        <div className="grid grid-cols-2 gap-4">
+          <div className="rounded-2xl bg-white/5 border border-white/10 p-5">
+            <p className="text-3xl font-black text-emerald-300" data-testid="grants-counter">{count}</p>
+            <p className="mt-1 text-sm text-emerald-100/70">заявок у списку очікування</p>
+          </div>
+          <div className="rounded-2xl bg-white/5 border border-white/10 p-5">
+            <p className="text-3xl font-black text-emerald-300">40%</p>
+            <p className="mt-1 text-sm text-emerald-100/70">гранту — на залізо та ML, 25% — на клінічний пілот</p>
+          </div>
+          <div className="rounded-2xl bg-white/5 border border-white/10 p-5">
+            <p className="text-3xl font-black text-emerald-300">$25–50k</p>
+            <p className="mt-1 text-sm text-emerald-100/70">цільовий перший грант (USF)</p>
+          </div>
+          <div className="rounded-2xl bg-white/5 border border-white/10 p-5">
+            <p className="text-3xl font-black text-emerald-300">0</p>
+            <p className="mt-1 text-sm text-emerald-100/70">даних користувачів продається третім сторонам</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function WaitlistForm({ onJoined }) {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [segment, setSegment] = useState("");
+  const [message, setMessage] = useState("");
+  const [status, setStatus] = useState({ state: "idle" });
+
+  const submit = async (e) => {
+    e.preventDefault();
+    setStatus({ state: "loading" });
+    try {
+      const resp = await fetch(`${API}/waitlist`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, segment, message: message || undefined }),
+      });
+      const data = await resp.json().catch(() => ({}));
+      if (!resp.ok) {
+        throw new Error(data.detail || "Помилка відправки");
+      }
+      setStatus({
+        state: "success",
+        count: data.count,
+        already: data.already_registered,
+      });
+      onJoined(data.count);
+    } catch (err) {
+      setStatus({ state: "error", error: err.message });
+    }
+  };
+
+  if (status.state === "success") {
+    return (
+      <div
+        className="rounded-2xl border border-primary/30 bg-secondary p-8 text-center"
+        data-testid="waitlist-success"
+      >
+        <CheckCircle2 className="w-10 h-10 text-primary mx-auto" />
+        <h3 className="mt-4 text-xl font-bold">
+          {status.already ? "Ви вже у списку" : "Дякуємо, ви у списку очікування"}
+        </h3>
+        <p className="mt-2 text-muted-foreground">
+          Разом із вами нас уже <strong>{status.count}</strong>. Ми напишемо, щойно відкриється
+          перша партія пристроїв і пілотна програма.
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <form onSubmit={submit} className="rounded-2xl border border-border bg-card p-6 lg:p-8 space-y-4">
+      <div className="grid sm:grid-cols-2 gap-4">
+        <div>
+          <label htmlFor="wl-name" className="text-sm font-semibold">Ім'я</label>
+          <Input
+            id="wl-name"
+            data-testid="waitlist-name"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            required
+            maxLength={100}
+            placeholder="Ваше ім'я"
+            className="mt-1.5"
+          />
+        </div>
+        <div>
+          <label htmlFor="wl-email" className="text-sm font-semibold">Email</label>
+          <Input
+            id="wl-email"
+            data-testid="waitlist-email"
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+            placeholder="you@example.com"
+            className="mt-1.5"
+          />
+        </div>
+      </div>
+      <div>
+        <label className="text-sm font-semibold">Хто ви</label>
+        <Select value={segment} onValueChange={setSegment} required>
+          <SelectTrigger className="mt-1.5" data-testid="waitlist-segment">
+            <SelectValue placeholder="Оберіть варіант" />
+          </SelectTrigger>
+          <SelectContent>
+            {SEGMENTS.map((s) => (
+              <SelectItem key={s.value} value={s.value} data-testid={`segment-${s.value}`}>
+                {s.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
+      <div>
+        <label htmlFor="wl-message" className="text-sm font-semibold">
+          Коментар <span className="font-normal text-muted-foreground">(необов'язково)</span>
+        </label>
+        <Textarea
+          id="wl-message"
+          data-testid="waitlist-message"
+          value={message}
+          onChange={(e) => setMessage(e.target.value)}
+          maxLength={1000}
+          rows={3}
+          placeholder="Розкажіть про вашу ситуацію або очікування від продукту"
+          className="mt-1.5"
+        />
+      </div>
+      {status.state === "error" && (
+        <p className="text-sm text-destructive" data-testid="waitlist-error">
+          Не вдалося надіслати заявку: {status.error}. Спробуйте ще раз або напишіть на hello@stopbet.band.
+        </p>
+      )}
+      <Button
+        type="submit"
+        size="lg"
+        className="w-full"
+        disabled={status.state === "loading" || !segment}
+        data-testid="waitlist-submit"
+      >
+        {status.state === "loading" ? "Надсилаємо…" : "Долучитися до списку очікування"}
+      </Button>
+      <p className="text-xs text-muted-foreground text-center">
+        Надаючи email, ви погоджуєтесь отримати листи про запуск продукту. Жодного спаму й продажу даних.
+      </p>
+    </form>
+  );
+}
+
+function Waitlist({ onJoined }) {
+  return (
+    <section id="waitlist" className="max-w-3xl mx-auto px-6 py-16 lg:py-24">
+      <div className="text-center">
+        <p className="text-sm uppercase tracking-[0.2em] font-semibold text-primary">Список очікування</p>
+        <h2 className="mt-3 text-3xl lg:text-4xl font-bold tracking-tight">
+          Станьте одним із перших користувачів
+        </h2>
+        <p className="mt-4 text-muted-foreground max-w-xl mx-auto">
+          Передзамовлення без оплати: ви фіксуєте ціну $199 і місце в пілотній програмі, а ми —
+          доказ попиту для грантових заявок і виробництва першої партії.
+        </p>
+      </div>
+      <div className="mt-10">
+        <WaitlistForm onJoined={onJoined} />
+      </div>
+    </section>
+  );
+}
+
+const FAQ_ITEMS = [
+  {
+    q: "Це медичний виріб?",
+    a: "Ні. StopBet Band позиціонується як wellness-пристрій і не замінює професійне лікування. Клінічна валідація та сертифікація йдуть окремим треком на етапах 2–3 разом із клініками-партнерами.",
+  },
+  {
+    q: "Що заважає людині просто зняти браслет?",
+    a: "Датчик зняття фіксує подію і за згодою користувача повідомляє довірену людину. Це модель «спонсора» з програм анонімних гравців: не контроль, а опора в момент слабкості.",
+  },
+  {
+    q: "Як працює аверсивний стимул?",
+    a: "Це строго опційна функція: м'який дискомфортний сигнал (рівня Pavlok), який користувач увімкнув сам і може вимкнути будь-коли. Базовий сценарій — вібрація, дихальна вправа й таймер охолодження.",
+  },
+  {
+    q: "Що з приватністю даних?",
+    a: "Фізіологічні дані шифруються, не продаються третім сторонам і належать користувачу. Звіти терапевту передаються лише за явною згодою. Архітектура — GDPR by design.",
+  },
+  {
+    q: "Чим ви відрізняєтесь від GamStop чи Gamban?",
+    a: "Вони блокують лише софт і обходяться новим пристроєм за лічені хвилини. Ми працюємо з фізіологією потягу (HRV, EDA), фізичним бар'єром на зап'ясті та колом підтримки — з моментом пориву, а не лише з доступом до сайту.",
+  },
+  {
+    q: "Коли вийде продукт і скільки коштує?",
+    a: "Першим вийде застосунок для Wear OS / Apple Watch (0–6 місяців), власний браслет — після краудфандингової кампанії. Ціна браслета — $199, підписка на додаток — $9.99/міс.",
+  },
+];
+
+function Faq() {
+  return (
+    <section id="faq" className="max-w-3xl mx-auto px-6 py-16 lg:py-24">
+      <p className="text-sm uppercase tracking-[0.2em] font-semibold text-primary">FAQ</p>
+      <h2 className="mt-3 text-3xl lg:text-4xl font-bold tracking-tight">Часті питання</h2>
+      <Accordion type="single" collapsible className="mt-8">
+        {FAQ_ITEMS.map((item, i) => (
+          <AccordionItem key={i} value={`item-${i}`}>
+            <AccordionTrigger className="text-left font-semibold" data-testid={`faq-q-${i}`}>
+              {item.q}
+            </AccordionTrigger>
+            <AccordionContent className="text-muted-foreground leading-relaxed">
+              {item.a}
+            </AccordionContent>
+          </AccordionItem>
+        ))}
+      </Accordion>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="bg-[#0B1F1A] text-white">
+      <div className="max-w-6xl mx-auto px-6 py-12">
+        <div className="flex flex-col md:flex-row md:items-start justify-between gap-8">
+          <div>
+            <div className="flex items-center gap-2 font-bold text-lg">
+              <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-emerald-400/15 text-emerald-300">
+                <Watch className="w-5 h-5" />
+              </span>
+              StopBet Band
+            </div>
+            <p className="mt-3 text-sm text-emerald-100/60 max-w-sm leading-relaxed">
+              Wellness-пристрій проти ігрової залежності. Не замінює професійне лікування. Якщо ви
+              чи близька людина потребуєте допомоги — зверніться на національну гарячу лінію з
+              проблем гемблінгу.
+            </p>
+          </div>
+          <div className="text-sm text-emerald-100/60 space-y-2">
+            <p className="font-semibold text-white">Контакти</p>
+            <p>
+              <a href="mailto:hello@stopbet.band" className="hover:text-emerald-300">
+                hello@stopbet.band
+              </a>
+            </p>
+            <p>
+              <a href="#grants" className="hover:text-emerald-300">
+                Для грантодавців і партнерів
+              </a>
+            </p>
+          </div>
+          <div className="text-sm text-emerald-100/60 space-y-2 max-w-xs">
+            <p className="font-semibold text-white">Джерела статистики</p>
+            <p>National Council on Problem Gambling, Helpline Report 2025</p>
+            <p>360iResearch — Responsible Gaming Solutions Market, 2026</p>
+            <p>ВООЗ, ICD-11 (ігровий розлад)</p>
+          </div>
+        </div>
+        <div className="mt-10 pt-6 border-t border-white/10 text-xs text-emerald-100/40 flex flex-col sm:flex-row justify-between gap-2">
+          <span>© 2026 StopBet Band. Всі права захищено.</span>
+          <span>Зроблено в Україні</span>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+export default function Landing() {
+  const [count, setCount] = useState(null);
+
+  useEffect(() => {
+    fetch(`${API}/waitlist/count`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => d && setCount(d.count))
+      .catch(() => setCount(null));
+  }, []);
+
+  const displayCount = count === null ? "—" : count;
+
+  return (
+    <div className="min-h-screen bg-white">
+      <Header />
+      <Hero count={displayCount} />
+      <Problem />
+      <HowItWorks />
+      <Features />
+      <Audiences />
+      <Model />
+      <Roadmap />
+      <Grants count={displayCount} />
+      <Waitlist onJoined={setCount} />
+      <Faq />
+      <Footer />
+    </div>
+  );
+}
