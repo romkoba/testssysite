@@ -18,8 +18,12 @@ import {
 import {
   Activity,
   ArrowRight,
+  Ban,
   Building2,
+  Check,
   CheckCircle2,
+  FlaskConical,
+  Gavel,
   HandHeart,
   Heart,
   Landmark,
@@ -44,6 +48,7 @@ const NAV = [
   { href: "#how", label: "Як це працює" },
   { href: "#features", label: "Функції" },
   { href: "#for", label: "Для кого" },
+  { href: "#landscape", label: "Конкуренти" },
   { href: "#model", label: "Модель" },
   { href: "#roadmap", label: "Роадмап" },
   { href: "#faq", label: "FAQ" },
@@ -375,6 +380,124 @@ function Audiences() {
             </div>
           ))}
         </div>
+      </div>
+    </section>
+  );
+}
+
+const COMPETITORS = [
+  {
+    icon: Ban,
+    name: "Gamban / BetBlocker",
+    type: "Софт-блокери",
+    price: "$0–7/міс",
+    misses: [
+      "Не бачать фізіологію потягу",
+      "Обходяться новим пристроєм або офшорним сайтом",
+      "Працюють лише онлайн — не в казино",
+    ],
+  },
+  {
+    icon: Landmark,
+    name: "GamStop / BetStop",
+    type: "Державні реєстри",
+    price: "Безкоштовно",
+    misses: [
+      "Покривають лише ліцензійних операторів однієї країни",
+      "Офшорні сайти й крипто-казино поза реєстром",
+      "Самовиключення активне місяцями, порив — секунди",
+    ],
+  },
+  {
+    icon: Watch,
+    name: "Pavlok",
+    type: "Універсальний браслет звичок",
+    price: "від $149",
+    misses: [
+      "Немає сенсорів — не виявляє потяг сам",
+      "Без геофенсингу та кола підтримки",
+      "Жодної специфіки для гемблінгу",
+    ],
+  },
+  {
+    icon: FlaskConical,
+    name: "Наукові JITAI-дослідження",
+    type: "Академія, не продукт",
+    price: "—",
+    misses: [
+      "Apple Watch + опитування: дослідження потягу лише набирає дані",
+      "Немає комерційного продукту та датчика зняття",
+      "Шлях від статті до ринку — роки",
+    ],
+  },
+];
+
+const MOAT = [
+  "Біометрична детекція потягу (HRV + EDA)",
+  "Геофенсинг казино і букмекерських пунктів",
+  "Датчик зняття + сигнал довіреній людині",
+  "Клінічні звіти для терапевта",
+  "Унікальний датасет фізіології азартного потягу",
+];
+
+function Landscape() {
+  return (
+    <section id="landscape" className="max-w-6xl mx-auto px-6 py-16 lg:py-24">
+      <p className="text-sm uppercase tracking-[0.2em] font-semibold text-primary">Ринковий ландшафт</p>
+      <h2 className="mt-3 text-3xl lg:text-4xl font-bold tracking-tight max-w-3xl">
+        Прямих конкурентів немає. Непрямі — не закривають момент пориву
+      </h2>
+      <p className="mt-4 text-muted-foreground max-w-3xl leading-relaxed">
+        Ми перевірили ринок перед запуском: браслета саме проти лудоманії сьогодні не продає ніхто.
+        Найближчі альтернативи працюють або з доступом до сайту, або зі звичкою взагалі — але не з
+        фізіологією азартного потягу.
+      </p>
+      <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {COMPETITORS.map((c) => (
+          <div key={c.name} className="rounded-2xl border border-border bg-card p-6">
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-muted text-muted-foreground">
+                <c.icon className="w-5 h-5" />
+              </span>
+              <span className="text-xs font-semibold text-muted-foreground">{c.price}</span>
+            </div>
+            <h3 className="mt-4 font-bold">{c.name}</h3>
+            <p className="text-xs uppercase tracking-wider text-muted-foreground mt-0.5">{c.type}</p>
+            <ul className="mt-4 space-y-2">
+              {c.misses.map((m) => (
+                <li key={m} className="flex gap-2 text-sm text-muted-foreground leading-snug">
+                  <X className="w-4 h-4 mt-0.5 shrink-0 text-destructive/70" />
+                  {m}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div className="mt-6 rounded-2xl border-2 border-primary bg-secondary/60 p-6 lg:p-8">
+        <div className="flex items-center gap-3">
+          <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-primary text-primary-foreground">
+            <ShieldCheck className="w-5 h-5" />
+          </span>
+          <div>
+            <h3 className="text-lg font-bold">StopBet Band — єдиний, хто працює з моментом пориву</h3>
+            <p className="text-sm text-muted-foreground">$199 за пристрій + $9.99/міс підписка</p>
+          </div>
+        </div>
+        <ul className="mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          {MOAT.map((m) => (
+            <li key={m} className="flex gap-2 text-sm font-medium leading-snug">
+              <Check className="w-4 h-4 mt-0.5 shrink-0 text-primary" />
+              {m}
+            </li>
+          ))}
+        </ul>
+        <p className="mt-5 text-xs text-muted-foreground leading-relaxed">
+          Окремий прецедент бізнес-моделі — SCRAM Systems (судові браслета від алкоголю, B2G):
+          доказує, що «носимий пристрій + регулятор» масштабується. Джерела: Gamban/BetBlocker —
+          офіційні сторінки та порівняння GamCare (2026); Pavlok — дані компанії; JITAI — JMIR
+          Research Protocols, 02/2026 (дослідження потягу на Apple Watch, Швейцарія–Корея).
+        </p>
       </div>
     </section>
   );
@@ -781,6 +904,7 @@ export default function Landing() {
       <HowItWorks />
       <Features />
       <Audiences />
+      <Landscape />
       <Model />
       <Roadmap />
       <Grants count={displayCount} />
