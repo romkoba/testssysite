@@ -23,7 +23,6 @@ import {
   Check,
   CheckCircle2,
   FlaskConical,
-  Gavel,
   HandHeart,
   Heart,
   Landmark,
@@ -44,22 +43,22 @@ const API = process.env.REACT_APP_BACKEND_URL
   : "/api";
 
 const NAV = [
-  { href: "#problem", label: "Проблема" },
-  { href: "#how", label: "Як це працює" },
-  { href: "#features", label: "Функції" },
-  { href: "#for", label: "Для кого" },
-  { href: "#landscape", label: "Конкуренти" },
-  { href: "#model", label: "Модель" },
-  { href: "#roadmap", label: "Роадмап" },
+  { href: "#problem", label: "Problem" },
+  { href: "#how", label: "How it works" },
+  { href: "#features", label: "Features" },
+  { href: "#for", label: "Who it's for" },
+  { href: "#landscape", label: "Competition" },
+  { href: "#model", label: "Model" },
+  { href: "#roadmap", label: "Roadmap" },
   { href: "#faq", label: "FAQ" },
 ];
 
 const SEGMENTS = [
-  { value: "player", label: "Я гравець і хочу кинути" },
-  { value: "relative", label: "Я родич / близька людина" },
-  { value: "clinician", label: "Клініка / терапевт" },
-  { value: "operator", label: "Оператор / регулятор" },
-  { value: "investor", label: "Інвестор / грантова комісія" },
+  { value: "player", label: "I'm a player who wants to quit" },
+  { value: "relative", label: "I'm a relative / loved one" },
+  { value: "clinician", label: "Clinic / therapist" },
+  { value: "operator", label: "Operator / regulator" },
+  { value: "investor", label: "Investor / grant committee" },
 ];
 
 function Header() {
@@ -82,12 +81,12 @@ function Header() {
         </nav>
         <div className="flex items-center gap-3">
           <a href="#waitlist" className="hidden sm:block">
-            <Button data-testid="cta-preorder">Передзамовити</Button>
+            <Button data-testid="cta-preorder">Pre-order</Button>
           </a>
           <button
             className="lg:hidden p-2"
             onClick={() => setOpen(!open)}
-            aria-label="Меню"
+            aria-label="Menu"
             data-testid="menu-toggle"
           >
             {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -102,7 +101,7 @@ function Header() {
             </a>
           ))}
           <a href="#waitlist" onClick={() => setOpen(false)} className="font-semibold text-primary">
-            Передзамовити
+            Pre-order
           </a>
         </nav>
       )}
@@ -117,7 +116,7 @@ function BraceletMock() {
         <div className="h-16 rounded-t-[2rem] bg-gradient-to-b from-[#0c3a2c] to-[#0B1F1A]" />
         <div className="relative rounded-[2.5rem] bg-[#0B1F1A] p-5 shadow-2xl border border-white/10">
           <div className="rounded-2xl bg-[#10291f] px-4 py-6 text-center">
-            <p className="text-[10px] uppercase tracking-[0.2em] text-emerald-300/70">Пульс · HRV</p>
+            <p className="text-[10px] uppercase tracking-[0.2em] text-emerald-300/70">Pulse · HRV</p>
             <svg viewBox="0 0 120 36" className="w-full h-9 my-2">
               <polyline
                 className="pulse-line"
@@ -129,19 +128,19 @@ function BraceletMock() {
               />
             </svg>
             <p className="text-2xl font-bold text-white">
-              72 <span className="text-xs font-normal text-emerald-300/70">уд/хв</span>
+              72 <span className="text-xs font-normal text-emerald-300/70">bpm</span>
             </p>
-            <p className="mt-1 text-[11px] text-emerald-200/80">Ризик пориву: низький</p>
+            <p className="mt-1 text-[11px] text-emerald-200/80">Urge risk: low</p>
           </div>
           <div className="absolute -right-1 top-1/2 h-8 w-1.5 -translate-y-1/2 rounded bg-emerald-400/60" />
         </div>
         <div className="h-16 rounded-b-[2rem] bg-gradient-to-b from-[#0B1F1A] to-[#0c3a2c]" />
       </div>
       <div className="absolute -left-6 top-6 rounded-lg bg-white shadow-lg border border-border px-3 py-2 text-xs font-semibold flex items-center gap-1.5">
-        <MapPin className="w-3.5 h-3.5 text-primary" /> Геофенсинг
+        <MapPin className="w-3.5 h-3.5 text-primary" /> Geofencing
       </div>
       <div className="absolute -right-4 bottom-10 rounded-lg bg-white shadow-lg border border-border px-3 py-2 text-xs font-semibold flex items-center gap-1.5">
-        <Activity className="w-3.5 h-3.5 text-primary" /> EDA-сенсор
+        <Activity className="w-3.5 h-3.5 text-primary" /> EDA sensor
       </div>
     </div>
   );
@@ -153,35 +152,36 @@ function Hero({ count }) {
       <div className="max-w-6xl mx-auto px-6 py-16 lg:py-24 grid lg:grid-cols-2 gap-12 items-center">
         <div>
           <span className="inline-flex items-center gap-2 rounded-full bg-secondary text-secondary-foreground px-4 py-1.5 text-xs font-semibold uppercase tracking-wider">
-            Wellness-пристрій · MVP-етап
+            Wellness wearable · MVP stage
           </span>
           <h1 className="mt-6 text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.05]">
-            Браслет, який зупиняє порив грати
+            A wristband that stops the urge to gamble
           </h1>
           <p className="mt-6 text-lg text-muted-foreground leading-relaxed max-w-xl">
-            StopBet Band розпізнає фізіологічні ознаки азартного потягу та втручається за секунди
-            до ставки: вібрацією, дихальною вправою і сигналом людині, якій ви довіряєте.
+            StopBet Band detects the physiological signature of gambling craving and intervenes
+            seconds before a bet: with a vibration, a breathing exercise, and an alert to someone
+            you trust.
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
             <a href="#waitlist">
               <Button size="lg" data-testid="hero-cta-preorder">
-                Залишити передзамовлення — $199
+                Reserve yours — $199
                 <ArrowRight className="w-4 h-4 ml-2" />
               </Button>
             </a>
             <a href="#for">
               <Button size="lg" variant="outline" data-testid="hero-cta-b2b">
-                Для клінік і партнерів
+                For clinics &amp; partners
               </Button>
             </a>
           </div>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
             <span className="flex items-center gap-1.5">
               <Users className="w-4 h-4 text-primary" />
-              <strong className="text-foreground" data-testid="waitlist-counter">{count}</strong>&nbsp;у списку очікування
+              <strong className="text-foreground" data-testid="waitlist-counter">{count}</strong>&nbsp;on the waitlist
             </span>
             <span className="flex items-center gap-1.5">
-              <Lock className="w-4 h-4 text-primary" /> Дані не продаються
+              <Lock className="w-4 h-4 text-primary" /> Data is never sold
             </span>
           </div>
         </div>
@@ -194,22 +194,22 @@ function Hero({ count }) {
 const STATS = [
   {
     value: "1–3%",
-    label: "дорослих — проблемні гравці, ще 5–8% у групі ризику",
-    source: "ВООЗ, ICD-11",
+    label: "of adults are problem gamblers; another 5–8% are at risk",
+    source: "WHO, ICD-11",
   },
   {
     value: "31%",
-    label: "звернень на гарячі лінії — через онлайн-гемблінг (рік тому — 23%)",
+    label: "of helpline contacts now concern online gambling (was 23% a year earlier)",
     source: "NCPG, 2025",
   },
   {
     value: "73%",
-    label: "звернень за допомогою мотивовані фінансовою руїною",
+    label: "of people seeking help report financial ruin as their motivation",
     source: "NCPG, 2025",
   },
   {
-    value: "$4.2 млрд",
-    label: "прогноз ринку responsible-gaming рішень до 2032 (CAGR 12.7%)",
+    value: "$4.2B",
+    label: "projected responsible-gaming solutions market by 2032 (CAGR 12.7%)",
     source: "360iResearch, 2026",
   },
 ];
@@ -217,21 +217,21 @@ const STATS = [
 function Problem() {
   return (
     <section id="problem" className="max-w-6xl mx-auto px-6 py-16 lg:py-24">
-      <p className="text-sm uppercase tracking-[0.2em] font-semibold text-primary">Проблема</p>
+      <p className="text-sm uppercase tracking-[0.2em] font-semibold text-primary">The problem</p>
       <h2 className="mt-3 text-3xl lg:text-4xl font-bold tracking-tight max-w-2xl">
-        Казино переїхало в кишеню. Бар'єри — ні
+        The casino moved into your pocket. The barriers didn't.
       </h2>
       <p className="mt-4 text-muted-foreground max-w-3xl leading-relaxed">
-        Існуючі інструменти — GamStop, Gamban, BetBlocker — це лише софт, який обходиться новим
-        пристроєм чи акаунтом за п'ять хвилин. Момент пориву залишається нічим не прикритим:
-        між думкою «ще одна ставка» і списанням грошей проходять секунди.
+        Existing tools — GamStop, Gamban, BetBlocker — are software that a new device or offshore
+        account bypasses in five minutes. The moment of craving stays unprotected: only seconds
+        pass between the thought "one more bet" and the money leaving your account.
       </p>
       <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {STATS.map((s) => (
           <div key={s.value} className="rounded-2xl border border-border bg-card p-6">
             <p className="text-3xl font-black text-primary">{s.value}</p>
             <p className="mt-2 text-sm text-muted-foreground leading-snug">{s.label}</p>
-            <p className="mt-3 text-xs text-muted-foreground/70">Джерело: {s.source}</p>
+            <p className="mt-3 text-xs text-muted-foreground/70">Source: {s.source}</p>
           </div>
         ))}
       </div>
@@ -242,23 +242,23 @@ function Problem() {
 const STEPS = [
   {
     icon: Activity,
-    title: "1. Виявлення",
-    text: "Сенсори пульсу (HRV) і електродермальної активності (EDA) помічають патерн азартного збудження. GPS розпізнає наближення до казино чи букмекерського пункту.",
+    title: "1. Detect",
+    text: "Heart-rate variability (HRV) and electrodermal activity (EDA) sensors spot the craving pattern. GPS notices when you approach a casino or betting shop.",
   },
   {
     icon: Vibrate,
-    title: "2. Втручання",
-    text: "Віброімпульс перериває автоматичну реакцію, на екрані — дихальна вправа і 15-хвилинний таймер охолодження. Опційно — м'який аверсивний стимул (лише opt-in).",
+    title: "2. Intervene",
+    text: "A vibration pulse breaks the automatic response; the screen shows a breathing exercise and a 15-minute cooling-off timer. Optionally — a mild aversive stimulus (opt-in only).",
   },
   {
     icon: ShieldCheck,
-    title: "3. Блокування",
-    text: "Компаньйон-застосунок у момент спайку стресу тимчасово блокує гемблінг-застосунки та сайти на телефоні.",
+    title: "3. Block",
+    text: "The companion app temporarily locks gambling apps and websites on the phone during a stress spike.",
   },
   {
     icon: Users,
-    title: "4. Підтримка",
-    text: "Довірена людина або терапевт отримує сигнал при рецидиві чи знятті браслета — модель «спонсора», як у програмах анонімних гравців.",
+    title: "4. Support",
+    text: "A trusted person or therapist gets an alert on relapse or band removal — the sponsor model from Gamblers Anonymous, made physical.",
   },
 ];
 
@@ -266,8 +266,8 @@ function HowItWorks() {
   return (
     <section id="how" className="bg-[#ECF7F2]">
       <div className="max-w-6xl mx-auto px-6 py-16 lg:py-24">
-        <p className="text-sm uppercase tracking-[0.2em] font-semibold text-primary">Рішення</p>
-        <h2 className="mt-3 text-3xl lg:text-4xl font-bold tracking-tight">Як це працює</h2>
+        <p className="text-sm uppercase tracking-[0.2em] font-semibold text-primary">The solution</p>
+        <h2 className="mt-3 text-3xl lg:text-4xl font-bold tracking-tight">How it works</h2>
         <div className="mt-10 grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           {STEPS.map((s) => (
             <div key={s.title} className="rounded-2xl bg-white border border-border p-6">
@@ -287,41 +287,41 @@ function HowItWorks() {
 const FEATURES = [
   {
     icon: Activity,
-    title: "Біометрична детекція",
-    text: "ML-модель на сигналах HRV + EDA вчиться розпізнавати саме ваш патерн потягу.",
+    title: "Biometric detection",
+    text: "An ML model on HRV + EDA signals learns to recognize your personal craving pattern.",
   },
   {
     icon: MapPin,
-    title: "Геофенсинг",
-    text: "База казино, букмекерських пунктів та ігрових зон. Превентивний сигнал до входу.",
+    title: "Geofencing",
+    text: "A database of casinos, betting shops, and gaming zones. A preventive signal before you walk in.",
   },
   {
     icon: Vibrate,
-    title: "Інтервенція в реальному часі",
-    text: "Вібрація, дихальні вправи, таймер охолодження, опційний аверсивний стимул.",
+    title: "Real-time intervention",
+    text: "Vibration, breathing exercises, a cooling-off timer, and an optional aversive stimulus.",
   },
   {
     icon: ShieldCheck,
-    title: "Блокування контенту",
-    text: "Синхронізація з телефоном: гемблінг-застосунки і сайти недоступні в момент ризику.",
+    title: "Content blocking",
+    text: "Phone sync: gambling apps and websites are unavailable in moments of risk.",
   },
   {
     icon: Users,
-    title: "Коло підтримки",
-    text: "Дружина, друг чи терапевт — у контурі. Датчик зняття браслета захищає від «тихого» рецидиву.",
+    title: "Support circle",
+    text: "A spouse, friend, or therapist stays in the loop. A removal sensor protects against a 'quiet' relapse.",
   },
   {
     icon: LineChart,
-    title: "Звіти для терапевта",
-    text: "Дашборд прогресу, тригери, динаміка — дані, яких сьогодні не має жодна клініка.",
+    title: "Reports for therapists",
+    text: "A progress dashboard, triggers, and trends — objective data no clinic has today.",
   },
 ];
 
 function Features() {
   return (
     <section id="features" className="max-w-6xl mx-auto px-6 py-16 lg:py-24">
-      <p className="text-sm uppercase tracking-[0.2em] font-semibold text-primary">Продукт</p>
-      <h2 className="mt-3 text-3xl lg:text-4xl font-bold tracking-tight">Функції браслета</h2>
+      <p className="text-sm uppercase tracking-[0.2em] font-semibold text-primary">Product</p>
+      <h2 className="mt-3 text-3xl lg:text-4xl font-bold tracking-tight">Band features</h2>
       <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {FEATURES.map((f) => (
           <div
@@ -343,23 +343,23 @@ function Features() {
 const AUDIENCES = [
   {
     icon: HandHeart,
-    title: "Гравцям",
-    text: "Фізичний «якір тверезості» на зап'ясті: бар'єр у момент пориву, коли сила волі вже програє хімії мозку.",
+    title: "Players",
+    text: "A physical 'sobriety anchor' on your wrist: a barrier in the moment of urge, when willpower is already losing to brain chemistry.",
   },
   {
     icon: Heart,
-    title: "Родинам",
-    text: "Спосіб допомогти близькій людині без тотального контролю: сигнал приходить тільки в момент реального ризику.",
+    title: "Families",
+    text: "A way to help a loved one without total control: an alert arrives only at the moment of real risk.",
   },
   {
     icon: Stethoscope,
-    title: "Клінікам і терапевтам",
-    text: "Об'єктивні дані між сесіями: коли виникає потяг, що його тригерить, чи працює терапія.",
+    title: "Clinics & therapists",
+    text: "Objective data between sessions: when the craving hits, what triggers it, and whether therapy works.",
   },
   {
     icon: Landmark,
-    title: "Операторам і регуляторам",
-    text: "White-label програма відповідальної гри: вимірний захист гравців замість декларацій у звітах.",
+    title: "Operators & regulators",
+    text: "A white-label responsible-gambling program: measurable player protection instead of declarations in annual reports.",
   },
 ];
 
@@ -367,8 +367,8 @@ function Audiences() {
   return (
     <section id="for" className="bg-[#0B1F1A] text-white">
       <div className="max-w-6xl mx-auto px-6 py-16 lg:py-24">
-        <p className="text-sm uppercase tracking-[0.2em] font-semibold text-emerald-300">Аудиторія</p>
-        <h2 className="mt-3 text-3xl lg:text-4xl font-bold tracking-tight">Для кого цей продукт</h2>
+        <p className="text-sm uppercase tracking-[0.2em] font-semibold text-emerald-300">Audience</p>
+        <h2 className="mt-3 text-3xl lg:text-4xl font-bold tracking-tight">Who this product is for</h2>
         <div className="mt-10 grid sm:grid-cols-2 gap-6">
           {AUDIENCES.map((a) => (
             <div key={a.title} className="rounded-2xl bg-white/5 border border-white/10 p-6">
@@ -389,68 +389,68 @@ const COMPETITORS = [
   {
     icon: Ban,
     name: "Gamban / BetBlocker",
-    type: "Софт-блокери",
-    price: "$0–7/міс",
+    type: "Software blockers",
+    price: "$0–7/mo",
     misses: [
-      "Не бачать фізіологію потягу",
-      "Обходяться новим пристроєм або офшорним сайтом",
-      "Працюють лише онлайн — не в казино",
+      "Blind to the physiology of craving",
+      "Bypassed by a new device or an offshore site",
+      "Online only — useless inside a casino",
     ],
   },
   {
     icon: Landmark,
     name: "GamStop / BetStop",
-    type: "Державні реєстри",
-    price: "Безкоштовно",
+    type: "National registries",
+    price: "Free",
     misses: [
-      "Покривають лише ліцензійних операторів однієї країни",
-      "Офшорні сайти й крипто-казино поза реєстром",
-      "Самовиключення активне місяцями, порив — секунди",
+      "Cover only licensed operators in one country",
+      "Offshore sites and crypto casinos stay outside the registry",
+      "Self-exclusion runs for months; an urge lasts seconds",
     ],
   },
   {
     icon: Watch,
     name: "Pavlok",
-    type: "Універсальний браслет звичок",
-    price: "від $149",
+    type: "Generic habit band",
+    price: "from $149",
     misses: [
-      "Немає сенсорів — не виявляє потяг сам",
-      "Без геофенсингу та кола підтримки",
-      "Жодної специфіки для гемблінгу",
+      "No sensors — cannot detect an urge by itself",
+      "No geofencing or support circle",
+      "Zero gambling specificity",
     ],
   },
   {
     icon: FlaskConical,
-    name: "Наукові JITAI-дослідження",
-    type: "Академія, не продукт",
+    name: "Academic JITAI research",
+    type: "Research, not a product",
     price: "—",
     misses: [
-      "Apple Watch + опитування: дослідження потягу лише набирає дані",
-      "Немає комерційного продукту та датчика зняття",
-      "Шлях від статті до ринку — роки",
+      "Apple Watch + surveys: craving studies are still collecting data",
+      "No commercial product, no removal sensor",
+      "Years from a paper to the market",
     ],
   },
 ];
 
 const MOAT = [
-  "Біометрична детекція потягу (HRV + EDA)",
-  "Геофенсинг казино і букмекерських пунктів",
-  "Датчик зняття + сигнал довіреній людині",
-  "Клінічні звіти для терапевта",
-  "Унікальний датасет фізіології азартного потягу",
+  "Biometric craving detection (HRV + EDA)",
+  "Geofencing of casinos and betting shops",
+  "Removal sensor + alert to a trusted person",
+  "Clinical reports for therapists",
+  "A unique dataset of gambling-craving physiology",
 ];
 
 function Landscape() {
   return (
     <section id="landscape" className="max-w-6xl mx-auto px-6 py-16 lg:py-24">
-      <p className="text-sm uppercase tracking-[0.2em] font-semibold text-primary">Ринковий ландшафт</p>
+      <p className="text-sm uppercase tracking-[0.2em] font-semibold text-primary">Market landscape</p>
       <h2 className="mt-3 text-3xl lg:text-4xl font-bold tracking-tight max-w-3xl">
-        Прямих конкурентів немає. Непрямі — не закривають момент пориву
+        No direct competitors. Indirect ones don't cover the moment of urge
       </h2>
       <p className="mt-4 text-muted-foreground max-w-3xl leading-relaxed">
-        Ми перевірили ринок перед запуском: браслета саме проти лудоманії сьогодні не продає ніхто.
-        Найближчі альтернативи працюють або з доступом до сайту, або зі звичкою взагалі — але не з
-        фізіологією азартного потягу.
+        We validated the market before building: nobody sells a band designed for problem gambling
+        today. The closest alternatives work either on site access or on habits in general — but
+        not on the physiology of gambling craving.
       </p>
       <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {COMPETITORS.map((c) => (
@@ -480,8 +480,8 @@ function Landscape() {
             <ShieldCheck className="w-5 h-5" />
           </span>
           <div>
-            <h3 className="text-lg font-bold">StopBet Band — єдиний, хто працює з моментом пориву</h3>
-            <p className="text-sm text-muted-foreground">$199 за пристрій + $9.99/міс підписка</p>
+            <h3 className="text-lg font-bold">StopBet Band — the only one working at the moment of urge</h3>
+            <p className="text-sm text-muted-foreground">$199 per device + $9.99/mo subscription</p>
           </div>
         </div>
         <ul className="mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -493,10 +493,11 @@ function Landscape() {
           ))}
         </ul>
         <p className="mt-5 text-xs text-muted-foreground leading-relaxed">
-          Окремий прецедент бізнес-моделі — SCRAM Systems (судові браслета від алкоголю, B2G):
-          доказує, що «носимий пристрій + регулятор» масштабується. Джерела: Gamban/BetBlocker —
-          офіційні сторінки та порівняння GamCare (2026); Pavlok — дані компанії; JITAI — JMIR
-          Research Protocols, 02/2026 (дослідження потягу на Apple Watch, Швейцарія–Корея).
+          A separate business-model precedent — SCRAM Systems (court-ordered alcohol monitoring
+          bracelets, B2G): proof that a wearable + regulator channel scales. Sources:
+          Gamban/BetBlocker — official pages and GamCare comparisons (2026); Pavlok — company
+          data; JITAI — JMIR Research Protocols, Feb 2026 (craving study on Apple Watch,
+          Switzerland–Korea).
         </p>
       </div>
     </section>
@@ -506,38 +507,38 @@ function Landscape() {
 function Model() {
   return (
     <section id="model" className="max-w-6xl mx-auto px-6 py-16 lg:py-24">
-      <p className="text-sm uppercase tracking-[0.2em] font-semibold text-primary">Бізнес-модель</p>
-      <h2 className="mt-3 text-3xl lg:text-4xl font-bold tracking-tight">Як стартап заробляє</h2>
+      <p className="text-sm uppercase tracking-[0.2em] font-semibold text-primary">Business model</p>
+      <h2 className="mt-3 text-3xl lg:text-4xl font-bold tracking-tight">How the startup earns</h2>
       <div className="mt-10 grid md:grid-cols-3 gap-6">
         <div className="rounded-2xl border border-border bg-card p-6">
-          <p className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">Пристрій</p>
+          <p className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">Device</p>
           <p className="mt-2 text-4xl font-black">$199</p>
           <p className="mt-2 text-sm text-muted-foreground">
-            Разова покупка браслета. Цільова маржа заліза — 55–60%.
+            One-time purchase of the band. Target hardware margin — 55–60%.
           </p>
         </div>
         <div className="rounded-2xl border-2 border-primary bg-card p-6 relative">
           <span className="absolute -top-3 left-6 rounded-full bg-primary text-primary-foreground px-3 py-0.5 text-xs font-bold">
-            Основний потік
+            Core stream
           </span>
-          <p className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">Підписка</p>
+          <p className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">Subscription</p>
           <p className="mt-2 text-4xl font-black">
-            $9.99<span className="text-base font-normal text-muted-foreground">/міс</span>
+            $9.99<span className="text-base font-normal text-muted-foreground">/mo</span>
           </p>
           <p className="mt-2 text-sm text-muted-foreground">
-            ML-детекція, коло підтримки, звіти, оновлення бази геозон.
+            ML detection, support circle, reports, geozone database updates.
           </p>
         </div>
         <div className="rounded-2xl border border-border bg-card p-6">
           <p className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">B2B / B2G</p>
           <p className="mt-2 text-4xl font-black">$50k+</p>
           <p className="mt-2 text-sm text-muted-foreground">
-            Ліцензії для клінік, white-label для операторів, програми регуляторів і страхових.
+            Clinic licenses, white-label for operators, regulator and insurer programs.
           </p>
         </div>
       </div>
       <p className="mt-6 text-sm text-muted-foreground">
-        Цільовий LTV на користувача — $330–450 (пристрій + у середньому 14 місяців підписки).
+        Target LTV per user — $330–450 (device + 14 months of subscription on average).
       </p>
     </section>
   );
@@ -545,29 +546,29 @@ function Model() {
 
 const PHASES = [
   {
-    phase: "Етап 0 · зараз",
-    title: "Валідація",
-    text: "Інтерв'ю з гравцями, родинами й терапевтами. Список очікування. Грантові заявки: Ukrainian Startup Fund, Seeds of Bravery.",
+    phase: "Stage 0 · now",
+    title: "Validation",
+    text: "Interviews with players, families, and therapists. Waitlist building. Grant applications: Ukrainian Startup Fund, Seeds of Bravery.",
   },
   {
-    phase: "Етап 1 · 0–6 міс",
-    title: "Софт-MVP",
-    text: "Застосунок для Wear OS / Apple Watch на наявних сенсорах годинників: геофенсинг, втручання, коло підтримки. Без власного заліза.",
+    phase: "Stage 1 · 0–6 mo",
+    title: "Software MVP",
+    text: "A Wear OS / Apple Watch app on existing watch sensors: geofencing, intervention, support circle. No custom hardware yet.",
   },
   {
-    phase: "Етап 2 · 6–12 міс",
-    title: "Краудфандинг + пілот",
-    text: "Кампанія на Indiegogo і клінічний пілот 50–100 користувачів із 2–3 клініками. Збір датасету фізіології потягу.",
+    phase: "Stage 2 · 6–12 mo",
+    title: "Crowdfunding + pilot",
+    text: "An Indiegogo campaign and a clinical pilot of 50–100 users with 2–3 clinics. Collecting a craving-physiology dataset.",
   },
   {
-    phase: "Етап 3 · 12–24 міс",
-    title: "Власний браслет",
-    text: "Залізо на nRF52: PPG + EDA + GPS, датчик зняття. Клінічне дослідження ефективності.",
+    phase: "Stage 3 · 12–24 mo",
+    title: "Own band",
+    text: "nRF52-based hardware: PPG + EDA + GPS, removal sensor. A clinical effectiveness study.",
   },
   {
-    phase: "Етап 4 · 24+ міс",
-    title: "B2G-масштабування",
-    text: "Регулятори, страхові, white-label для операторів. Гранти EIC Accelerator до €2.5 млн.",
+    phase: "Stage 4 · 24+ mo",
+    title: "B2G scaling",
+    text: "Regulators, insurers, white-label for operators. EIC Accelerator grants up to €2.5M.",
   },
 ];
 
@@ -575,8 +576,8 @@ function Roadmap() {
   return (
     <section id="roadmap" className="bg-[#ECF7F2]">
       <div className="max-w-6xl mx-auto px-6 py-16 lg:py-24">
-        <p className="text-sm uppercase tracking-[0.2em] font-semibold text-primary">План</p>
-        <h2 className="mt-3 text-3xl lg:text-4xl font-bold tracking-tight">Дорожня карта</h2>
+        <p className="text-sm uppercase tracking-[0.2em] font-semibold text-primary">Plan</p>
+        <h2 className="mt-3 text-3xl lg:text-4xl font-bold tracking-tight">Roadmap</h2>
         <div className="mt-10 space-y-4">
           {PHASES.map((p) => (
             <div
@@ -602,12 +603,12 @@ function Grants({ count }) {
       <div className="rounded-3xl bg-[#0B1F1A] text-white p-8 lg:p-12 grid lg:grid-cols-2 gap-10">
         <div>
           <p className="text-sm uppercase tracking-[0.2em] font-semibold text-emerald-300">
-            Для грантодавців
+            For grant committees
           </p>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight">Прозорість замість обіцянок</h2>
+          <h2 className="mt-3 text-3xl font-bold tracking-tight">Transparency instead of promises</h2>
           <p className="mt-4 text-emerald-100/70 leading-relaxed">
-            Ми готуємо заявки до Ukrainian Startup Fund, Seeds of Bravery та EIC. Кожен показник,
-            який ми вказуємо в заявках, відкрито зібраний на цьому сайті.
+            We are preparing applications to the Ukrainian Startup Fund, Seeds of Bravery, and the
+            EIC. Every number we put in an application is openly collected on this site.
           </p>
           <div className="mt-6 flex items-center gap-3">
             <Building2 className="w-5 h-5 text-emerald-300" />
@@ -619,19 +620,19 @@ function Grants({ count }) {
         <div className="grid grid-cols-2 gap-4">
           <div className="rounded-2xl bg-white/5 border border-white/10 p-5">
             <p className="text-3xl font-black text-emerald-300" data-testid="grants-counter">{count}</p>
-            <p className="mt-1 text-sm text-emerald-100/70">заявок у списку очікування</p>
+            <p className="mt-1 text-sm text-emerald-100/70">waitlist signups</p>
           </div>
           <div className="rounded-2xl bg-white/5 border border-white/10 p-5">
             <p className="text-3xl font-black text-emerald-300">40%</p>
-            <p className="mt-1 text-sm text-emerald-100/70">гранту — на залізо та ML, 25% — на клінічний пілот</p>
+            <p className="mt-1 text-sm text-emerald-100/70">of grant to hardware &amp; ML, 25% to the clinical pilot</p>
           </div>
           <div className="rounded-2xl bg-white/5 border border-white/10 p-5">
             <p className="text-3xl font-black text-emerald-300">$25–50k</p>
-            <p className="mt-1 text-sm text-emerald-100/70">цільовий перший грант (USF)</p>
+            <p className="mt-1 text-sm text-emerald-100/70">target first grant (USF)</p>
           </div>
           <div className="rounded-2xl bg-white/5 border border-white/10 p-5">
             <p className="text-3xl font-black text-emerald-300">0</p>
-            <p className="mt-1 text-sm text-emerald-100/70">даних користувачів продається третім сторонам</p>
+            <p className="mt-1 text-sm text-emerald-100/70">user data sold to third parties</p>
           </div>
         </div>
       </div>
@@ -657,7 +658,7 @@ function WaitlistForm({ onJoined }) {
       });
       const data = await resp.json().catch(() => ({}));
       if (!resp.ok) {
-        throw new Error(data.detail || "Помилка відправки");
+        throw new Error(data.detail || "Submission error");
       }
       setStatus({
         state: "success",
@@ -678,11 +679,11 @@ function WaitlistForm({ onJoined }) {
       >
         <CheckCircle2 className="w-10 h-10 text-primary mx-auto" />
         <h3 className="mt-4 text-xl font-bold">
-          {status.already ? "Ви вже у списку" : "Дякуємо, ви у списку очікування"}
+          {status.already ? "You're already on the list" : "Thank you — you're on the waitlist"}
         </h3>
         <p className="mt-2 text-muted-foreground">
-          Разом із вами нас уже <strong>{status.count}</strong>. Ми напишемо, щойно відкриється
-          перша партія пристроїв і пілотна програма.
+          Together with you we are now <strong>{status.count}</strong>. We'll write as soon as the
+          first device batch and the pilot program open.
         </p>
       </div>
     );
@@ -692,7 +693,7 @@ function WaitlistForm({ onJoined }) {
     <form onSubmit={submit} className="rounded-2xl border border-border bg-card p-6 lg:p-8 space-y-4">
       <div className="grid sm:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="wl-name" className="text-sm font-semibold">Ім'я</label>
+          <label htmlFor="wl-name" className="text-sm font-semibold">Name</label>
           <Input
             id="wl-name"
             data-testid="waitlist-name"
@@ -700,7 +701,7 @@ function WaitlistForm({ onJoined }) {
             onChange={(e) => setName(e.target.value)}
             required
             maxLength={100}
-            placeholder="Ваше ім'я"
+            placeholder="Your name"
             className="mt-1.5"
           />
         </div>
@@ -719,10 +720,10 @@ function WaitlistForm({ onJoined }) {
         </div>
       </div>
       <div>
-        <label className="text-sm font-semibold">Хто ви</label>
+        <label className="text-sm font-semibold">Who you are</label>
         <Select value={segment} onValueChange={setSegment} required>
           <SelectTrigger className="mt-1.5" data-testid="waitlist-segment">
-            <SelectValue placeholder="Оберіть варіант" />
+            <SelectValue placeholder="Choose an option" />
           </SelectTrigger>
           <SelectContent>
             {SEGMENTS.map((s) => (
@@ -735,7 +736,7 @@ function WaitlistForm({ onJoined }) {
       </div>
       <div>
         <label htmlFor="wl-message" className="text-sm font-semibold">
-          Коментар <span className="font-normal text-muted-foreground">(необов'язково)</span>
+          Comment <span className="font-normal text-muted-foreground">(optional)</span>
         </label>
         <Textarea
           id="wl-message"
@@ -744,13 +745,13 @@ function WaitlistForm({ onJoined }) {
           onChange={(e) => setMessage(e.target.value)}
           maxLength={1000}
           rows={3}
-          placeholder="Розкажіть про вашу ситуацію або очікування від продукту"
+          placeholder="Tell us about your situation or what you expect from the product"
           className="mt-1.5"
         />
       </div>
       {status.state === "error" && (
         <p className="text-sm text-destructive" data-testid="waitlist-error">
-          Не вдалося надіслати заявку: {status.error}. Спробуйте ще раз або напишіть на hello@stopbet.band.
+          Couldn't submit your request: {status.error}. Please try again or email hello@stopbet.band.
         </p>
       )}
       <Button
@@ -760,10 +761,10 @@ function WaitlistForm({ onJoined }) {
         disabled={status.state === "loading" || !segment}
         data-testid="waitlist-submit"
       >
-        {status.state === "loading" ? "Надсилаємо…" : "Долучитися до списку очікування"}
+        {status.state === "loading" ? "Submitting…" : "Join the waitlist"}
       </Button>
       <p className="text-xs text-muted-foreground text-center">
-        Надаючи email, ви погоджуєтесь отримати листи про запуск продукту. Жодного спаму й продажу даних.
+        By leaving your email you agree to receive launch updates. No spam, no data selling.
       </p>
     </form>
   );
@@ -773,13 +774,13 @@ function Waitlist({ onJoined }) {
   return (
     <section id="waitlist" className="max-w-3xl mx-auto px-6 py-16 lg:py-24">
       <div className="text-center">
-        <p className="text-sm uppercase tracking-[0.2em] font-semibold text-primary">Список очікування</p>
+        <p className="text-sm uppercase tracking-[0.2em] font-semibold text-primary">Waitlist</p>
         <h2 className="mt-3 text-3xl lg:text-4xl font-bold tracking-tight">
-          Станьте одним із перших користувачів
+          Become one of the first users
         </h2>
         <p className="mt-4 text-muted-foreground max-w-xl mx-auto">
-          Передзамовлення без оплати: ви фіксуєте ціну $199 і місце в пілотній програмі, а ми —
-          доказ попиту для грантових заявок і виробництва першої партії.
+          A no-payment pre-order: you lock in the $199 price and a seat in the pilot program — and
+          we get proof of demand for grant applications and the first production batch.
         </p>
       </div>
       <div className="mt-10">
@@ -791,28 +792,28 @@ function Waitlist({ onJoined }) {
 
 const FAQ_ITEMS = [
   {
-    q: "Це медичний виріб?",
-    a: "Ні. StopBet Band позиціонується як wellness-пристрій і не замінює професійне лікування. Клінічна валідація та сертифікація йдуть окремим треком на етапах 2–3 разом із клініками-партнерами.",
+    q: "Is this a medical device?",
+    a: "No. StopBet Band is positioned as a wellness device and does not replace professional treatment. Clinical validation and certification run on a separate track at stages 2–3 together with partner clinics.",
   },
   {
-    q: "Що заважає людині просто зняти браслет?",
-    a: "Датчик зняття фіксує подію і за згодою користувача повідомляє довірену людину. Це модель «спонсора» з програм анонімних гравців: не контроль, а опора в момент слабкості.",
+    q: "What stops a person from just taking the band off?",
+    a: "A removal sensor logs the event and — with the user's consent — notifies their trusted person. This is the sponsor model from Gamblers Anonymous: not control, but support in a moment of weakness.",
   },
   {
-    q: "Як працює аверсивний стимул?",
-    a: "Це строго опційна функція: м'який дискомфортний сигнал (рівня Pavlok), який користувач увімкнув сам і може вимкнути будь-коли. Базовий сценарій — вібрація, дихальна вправа й таймер охолодження.",
+    q: "How does the aversive stimulus work?",
+    a: "It's strictly opt-in: a mild discomfort signal (Pavlok-level) that the user enabled themselves and can switch off anytime. The default flow is vibration, a breathing exercise, and a cooling-off timer.",
   },
   {
-    q: "Що з приватністю даних?",
-    a: "Фізіологічні дані шифруються, не продаються третім сторонам і належать користувачу. Звіти терапевту передаються лише за явною згодою. Архітектура — GDPR by design.",
+    q: "What about data privacy?",
+    a: "Physiological data is encrypted, never sold to third parties, and belongs to the user. Reports reach a therapist only with explicit consent. GDPR by design.",
   },
   {
-    q: "Чим ви відрізняєтесь від GamStop чи Gamban?",
-    a: "Вони блокують лише софт і обходяться новим пристроєм за лічені хвилини. Ми працюємо з фізіологією потягу (HRV, EDA), фізичним бар'єром на зап'ясті та колом підтримки — з моментом пориву, а не лише з доступом до сайту.",
+    q: "How are you different from GamStop or Gamban?",
+    a: "They block software and are bypassed by a new device in minutes. We work with the physiology of craving (HRV, EDA), a physical barrier on the wrist, and a support circle — with the moment of urge itself, not just site access.",
   },
   {
-    q: "Коли вийде продукт і скільки коштує?",
-    a: "Першим вийде застосунок для Wear OS / Apple Watch (0–6 місяців), власний браслет — після краудфандингової кампанії. Ціна браслета — $199, підписка на додаток — $9.99/міс.",
+    q: "When does the product ship and how much does it cost?",
+    a: "A Wear OS / Apple Watch app ships first (0–6 months); the own band follows after a crowdfunding campaign. The band costs $199, the app subscription is $9.99/mo.",
   },
 ];
 
@@ -820,7 +821,7 @@ function Faq() {
   return (
     <section id="faq" className="max-w-3xl mx-auto px-6 py-16 lg:py-24">
       <p className="text-sm uppercase tracking-[0.2em] font-semibold text-primary">FAQ</p>
-      <h2 className="mt-3 text-3xl lg:text-4xl font-bold tracking-tight">Часті питання</h2>
+      <h2 className="mt-3 text-3xl lg:text-4xl font-bold tracking-tight">Frequently asked questions</h2>
       <Accordion type="single" collapsible className="mt-8">
         {FAQ_ITEMS.map((item, i) => (
           <AccordionItem key={i} value={`item-${i}`}>
@@ -850,13 +851,13 @@ function Footer() {
               StopBet Band
             </div>
             <p className="mt-3 text-sm text-emerald-100/60 max-w-sm leading-relaxed">
-              Wellness-пристрій проти ігрової залежності. Не замінює професійне лікування. Якщо ви
-              чи близька людина потребуєте допомоги — зверніться на національну гарячу лінію з
-              проблем гемблінгу.
+              A wellness wearable against problem gambling. Not a replacement for professional
+              treatment. If you or a loved one needs help, please reach out to your national
+              problem-gambling helpline.
             </p>
           </div>
           <div className="text-sm text-emerald-100/60 space-y-2">
-            <p className="font-semibold text-white">Контакти</p>
+            <p className="font-semibold text-white">Contact</p>
             <p>
               <a href="mailto:hello@stopbet.band" className="hover:text-emerald-300">
                 hello@stopbet.band
@@ -864,20 +865,20 @@ function Footer() {
             </p>
             <p>
               <a href="#grants" className="hover:text-emerald-300">
-                Для грантодавців і партнерів
+                For grant committees &amp; partners
               </a>
             </p>
           </div>
           <div className="text-sm text-emerald-100/60 space-y-2 max-w-xs">
-            <p className="font-semibold text-white">Джерела статистики</p>
+            <p className="font-semibold text-white">Statistics sources</p>
             <p>National Council on Problem Gambling, Helpline Report 2025</p>
             <p>360iResearch — Responsible Gaming Solutions Market, 2026</p>
-            <p>ВООЗ, ICD-11 (ігровий розлад)</p>
+            <p>WHO, ICD-11 (gambling disorder)</p>
           </div>
         </div>
         <div className="mt-10 pt-6 border-t border-white/10 text-xs text-emerald-100/40 flex flex-col sm:flex-row justify-between gap-2">
-          <span>© 2026 StopBet Band. Всі права захищено.</span>
-          <span>Зроблено в Україні</span>
+          <span>© 2026 StopBet Band. All rights reserved.</span>
+          <span>Made in Ukraine</span>
         </div>
       </div>
     </footer>
