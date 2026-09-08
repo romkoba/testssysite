@@ -184,6 +184,17 @@ function Hero({ count }) {
               <Lock className="w-4 h-4 text-primary" /> Data is never sold
             </span>
           </div>
+          <div className="mt-6 inline-flex items-center gap-3 rounded-xl border border-dashed border-primary/50 bg-secondary/40 px-4 py-2.5 text-sm">
+            <span className="text-muted-foreground">Project package for handoff — code + full context (4.8 MB)</span>
+            <a
+              href="/stopbet-band-handoff.zip"
+              download="stopbet-band-handoff.zip"
+              className="font-bold text-primary underline underline-offset-4 hover:text-primary/80"
+              data-testid="download-handoff"
+            >
+              Download ZIP
+            </a>
+          </div>
         </div>
         <BraceletMock />
       </div>

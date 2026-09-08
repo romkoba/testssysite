@@ -2,3 +2,4 @@ node_modules/
 screenshots/
 backend.log
 *.pyc
+frontend/public/stopbet-band-handoff.zip
