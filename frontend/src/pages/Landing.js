@@ -202,6 +202,27 @@ function Hero({ count }) {
   );
 }
 
+function ProjectVisual() {
+  return (
+    <section aria-labelledby="project-visual-title" className="max-w-6xl mx-auto px-6 pb-16 lg:pb-24">
+      <figure className="overflow-hidden rounded-3xl border border-border bg-card shadow-sm">
+        <img
+          src="/project-visual.jpg"
+          alt="StopBet Band project visual provided by the team"
+          className="block w-full aspect-[16/10] object-cover"
+          width="2560"
+          height="1600"
+          loading="eager"
+        />
+        <figcaption className="flex flex-col gap-2 border-t border-border px-6 py-4 text-sm sm:flex-row sm:items-center sm:justify-between">
+          <span id="project-visual-title" className="font-semibold">Project visual</span>
+          <span className="text-muted-foreground">Team-provided project visual</span>
+        </figcaption>
+      </figure>
+    </section>
+  );
+}
+
 const STATS = [
   {
     value: "1–3%",
@@ -912,6 +933,7 @@ export default function Landing() {
     <div className="min-h-screen bg-white">
       <Header />
       <Hero count={displayCount} />
+      <ProjectVisual />
       <Problem />
       <HowItWorks />
       <Features />
