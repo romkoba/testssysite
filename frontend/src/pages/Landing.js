@@ -938,7 +938,10 @@ function WaitlistForm({ onJoined }) {
         {status.state === "loading" ? "Submitting…" : "Join the waitlist"}
       </Button>
       <p className="text-xs text-muted-foreground text-center">
-        By leaving your email you agree to receive launch updates. No spam, no data selling.
+        By leaving your email you agree to receive launch updates. No spam, no data selling —{" "}
+        <a href="#privacy-policy" className="underline underline-offset-2 hover:text-foreground">
+          Privacy Policy
+        </a>
       </p>
     </form>
   );
@@ -1012,6 +1015,105 @@ function Faq() {
   );
 }
 
+const LEGAL_UPDATED = "September 19, 2026";
+
+function Legal() {
+  return (
+    <section id="legal" className="bg-[#ECF7F2]">
+      <div className="max-w-3xl mx-auto px-6 py-16 lg:py-24" data-testid="legal">
+        <p className="text-sm uppercase tracking-[0.2em] font-semibold text-primary">Legal</p>
+        <h2 className="mt-3 text-3xl lg:text-4xl font-bold tracking-tight">
+          Privacy Policy &amp; Terms of Use
+        </h2>
+        <p className="mt-2 text-sm text-muted-foreground">Last updated: {LEGAL_UPDATED}.</p>
+
+        <h3 id="privacy-policy" className="mt-12 text-xl font-bold" data-testid="privacy-policy">
+          Privacy Policy
+        </h3>
+        <div className="mt-4 space-y-3 text-muted-foreground leading-relaxed">
+          <p>
+            <strong className="text-foreground">What we collect.</strong> When you join the
+            waitlist, we store the details you submit: name, email address, the segment you
+            select (player, relative, clinician, operator, or investor), your optional message,
+            and the submission timestamp. Like most websites, our server keeps standard technical
+            logs. This site runs no third-party analytics, no advertising trackers, and no
+            session-recording scripts.
+          </p>
+          <p>
+            <strong className="text-foreground">Why we collect it.</strong> To send you launch
+            updates you asked for, to answer your inquiries, and to measure aggregate demand —
+            only the total number of signups is displayed publicly on this page, never individual
+            entries. We use the segment information solely to plan the pilot program and product
+            priorities.
+          </p>
+          <p>
+            <strong className="text-foreground">What we never do.</strong> We do not sell, rent,
+            or share your personal data with advertisers or data brokers. The future product
+            follows the same principle by design: physiological data (heart-rate variability and
+            stress markers) is processed to detect craving patterns, stays encrypted on your
+            device and our servers, belongs to you, and is never sold. Reports reach a therapist
+            or trusted person only with your explicit consent, and can be switched off at any
+            time.
+          </p>
+          <p>
+            <strong className="text-foreground">Storage and retention.</strong> Waitlist data is
+            stored in an access-controlled database available only to the core team. We keep
+            entries only while they serve the purposes above and delete them upon request.
+          </p>
+          <p>
+            <strong className="text-foreground">Your rights.</strong> You may request access to,
+            correction of, or deletion of your data at any time by writing to{" "}
+            <a href="mailto:hello@stopbet.band" className="text-primary underline underline-offset-4">
+              hello@stopbet.band
+            </a>
+            . We action such requests within 30 days. Joining the waitlist is voluntary and
+            reversible: ask us, and your entry is removed.
+          </p>
+        </div>
+
+        <h3 id="terms" className="mt-12 text-xl font-bold" data-testid="terms">
+          Terms of Use
+        </h3>
+        <div className="mt-4 space-y-3 text-muted-foreground leading-relaxed">
+          <p>
+            <strong className="text-foreground">Wellness, not medical.</strong> StopBet Band is a
+            wellness product. It is not a medical device, does not diagnose, treat, cure, or
+            prevent any disease — including gambling disorder — and is not a substitute for
+            professional medical or psychological care. If you need help, please contact your
+            national problem-gambling helpline or a licensed specialist.
+          </p>
+          <p>
+            <strong className="text-foreground">No outcome guarantee.</strong> The product is
+            designed to support self-control in moments of craving. We make no guarantee that it
+            will prevent gambling, losses, or debt in any individual case. The optional aversive
+            stimulus is strictly opt-in and off by default.
+          </p>
+          <p>
+            <strong className="text-foreground">Waitlist and pre-orders.</strong> Joining the
+            waitlist is free and creates no payment obligation. It reserves the $199 launch price
+            and a seat in the pilot program for waitlist members. Final purchase terms will be
+            presented at launch, before any payment is taken.
+          </p>
+          <p>
+            <strong className="text-foreground">Site use and content.</strong> Don't misuse this
+            site (attempt to breach it, submit others' data without consent, or submit false
+            information). Text, visuals, and branding on this page belong to StopBet Band and may
+            not be copied for commercial use without permission. Statistics are quoted from the
+            third-party sources listed in the footer, which are responsible for their own
+            content.
+          </p>
+          <p>
+            <strong className="text-foreground">Governing terms.</strong> A corporate entity is
+            being incorporated in Ukraine; once registered, these terms will be governed by the
+            laws of Ukraine. We may update this page as the product and company evolve — the
+            "last updated" date above always reflects the current version.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#0B1F1A] text-white">
@@ -1046,6 +1148,16 @@ function Footer() {
             <p>
               <a href="#privacy" className="hover:text-emerald-300">
                 Privacy by design
+              </a>
+            </p>
+            <p>
+              <a href="#privacy-policy" className="hover:text-emerald-300" data-testid="footer-privacy-policy">
+                Privacy Policy
+              </a>
+            </p>
+            <p>
+              <a href="#terms" className="hover:text-emerald-300" data-testid="footer-terms">
+                Terms of Use
               </a>
             </p>
           </div>
@@ -1093,6 +1205,7 @@ export default function Landing() {
       <Grants count={displayCount} />
       <Waitlist onJoined={setCount} />
       <Faq />
+      <Legal />
       <Footer />
     </div>
   );
