@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img">
+  <title>StopBet Band icon: band ring with amber interruption</title>
+  <defs>
+    <linearGradient id="favBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D2620"/>
+      <stop offset="100%" stop-color="#0B1F1A"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="64" height="64" rx="15" fill="url(#favBg)"/>
+  <path d="M 45.93 41.75 A 17 17 0 1 1 41.75 18.07" fill="none" stroke="#10B981" stroke-width="9" stroke-linecap="round"/>
+  <path d="M 41.75 18.07 A 17 17 0 0 1 45.93 41.75" fill="none" stroke="#F59E0B" stroke-width="9.5" stroke-linecap="round"/>
+</svg>

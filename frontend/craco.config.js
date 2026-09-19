@@ -60,7 +60,25 @@ let webpackConfig = {
   },
 };
 
+// Плагін visual-edits читає JSON-body POST-запитів до того, як спрацьовує проксі,
+// тож тіло треба повторно передати у проксійований запит (стандартний fixRequestBody).
+let fixRequestBody = null;
+try {
+  ({ fixRequestBody } = require("http-proxy-middleware"));
+} catch (e) {
+  console.warn("[proxy] http-proxy-middleware not found; POST bodies may not be proxied.");
+}
+
 webpackConfig.devServer = (devServerConfig) => {
+  // Проксі API на FastAPI (порт 8001), щоб лендінг і бекенд працювали через порт 3000
+  devServerConfig.proxy = {
+    "/api": {
+      target: "http://localhost:8001",
+      changeOrigin: false,
+      ...(fixRequestBody ? { onProxyReq: fixRequestBody } : {}),
+    },
+  };
+
   // Add health check endpoints if enabled
   if (config.enableHealthCheck && setupHealthEndpoints && healthPluginInstance) {
     const originalSetupMiddlewares = devServerConfig.setupMiddlewares;
