@@ -2,7 +2,8 @@
 
 Дата збірки: 2026-09-08. Автор попередніх ітерацій: агент Hoplite, гілка
 `hoplite/smyrna-64e0b68b` репозиторію `romkoba/testssysite` (коміти 4a8665f →
-90c4133 → 2dc4506).
+90c4133 → 2dc4506). Оновлено 2026-09-19 ітерацією `run-20260919-grant` (див.
+§10), гілка `pr-3`.
 
 Цей файл — єдина точка входу: тут увесь контекст проєкту. Поруч у архіві —
 код сайту (`frontend/`, `backend/`), інструкція запуску (`README.md`), скріншоти
@@ -87,8 +88,12 @@
    основі: portal.usf.com.ua. Умови: реєстрація юрособи в Україні, пітч-дні
    щокварталу. Подаватись у категорії «Охорона здоров'я» (НЕ гемблінг).
    У 2026 дивляться на ранні метрики — тому список очікування критичний.
-2. **Seeds of Bravery (UASEEDs)** — каскадні гранти €10k/25k/50k для
-   українських tech-стартапів: seedsofbravery.eu. Тільки цивільні застосування.
+2. **Seeds of Bravery (UASEEDs)** — ПРОГРАМА ЗАВЕРШЕНА (проєкт GA № 101104445
+   закритий, офіційний сайт використовує минулий час). Залишено тут лише як
+   контекст/бенчмарк: каскадні гранти до €60k, лише цивільні застосування.
+   **Не подаватись і не згадувати як активну ціль** — з лендінгу прибрана
+   (ітерація run-20260919-grant). TRL 4→6–7 трек перейшов у EIC UA deep-tech
+   call (п.3); актуальні канали — USF (п.1) та EIC (п.3).
 3. **EIC-виклик для UA deep tech** — €300–500k (у квітні 2026 ЄК виділила €20M
    на 41 компанію) з fast-track у EIC Accelerator.
 4. **EIC Accelerator** — до €2.5M грант + equity до €15M (після MVP і пілоту).
@@ -106,10 +111,16 @@
 `backend/requirements.txt`.
 
 **Секції лендінгу** (`frontend/src/pages/Landing.js`, усе англійською):
-Hero з CSS-макетом браслета → Problem (статистика з джерелами) → How it works →
-Features → Audiences → Competition (ландшафт конкурентів) → Business model →
-Roadmap → «For grant committees» (живий лічильник заявок) → Waitlist-форма →
-FAQ → Footer з дисклеймером.
+Hero (з векторним рендером браслета `images/hero-band.svg`) → Problem
+(статистика з джерелами, інфографіка `images/problem-stats.svg` + додатковий
+callout 73%) → How it works (пайплайн `images/how-it-works.svg`) → Features →
+Audiences → Competition (ландшафт конкурентів) → Business model (обидва
+суджених ринкових оцінювання, без TAM/SAM/SOM) → Roadmap → «For grant
+committees» (живий лічильник заявок, TRL-стейтмент, Evidence & sources) →
+Privacy by design (схема потоку даних `images/privacy-architecture.svg`) →
+Team (рендериться ТІЛЬКИ коли `frontend/src/data/team.js::TEAM` непорожній;
+зараз порожній — секції й nav-лінки Team не видно) → Waitlist-форма → FAQ →
+Footer з дисклеймером.
 
 **Бекенд** (`backend/server.py`):
 - `POST /api/waitlist` — заявка `{name, email, segment, message?}`;
@@ -125,7 +136,17 @@ FAQ → Footer з дисклеймером.
   `fixRequestBody` — без нього плагін `@emergentbase/visual-edits` поглинає
   JSON-body POST-запитів і вони висять. Не видаляти.
 - `public/index.html`: `lang="en"`, англійські title/description; видалено
-  сторонній скрипт-бейдж Emergent.
+  сторонній скрипт-бейдж Emergent ТА скрипт PostHog (сторонніх трекерів не
+  залишилось — узгоджено з GDPR-наративом); SVG-favicon
+  (`images/favicon.svg`) і повний набір OpenGraph/Twitter-мети з og-image
+  1200×630 (`public/og-image.png`), og:url вказує на **майбутній** домен
+  `https://stopbet.band/` — він ще не живий (див. §8).
+- Шрифти самохостяться: Inter 400/500/600/700 (woff2, OFL) у
+  `frontend/public/fonts/`, `@font-face` у `frontend/src/fonts.css`; лінки на
+  Google Fonts прибрані — жодних сторонніх запитів шрифтів (GDPR-friendly).
+- AI-авторські векторні візуали: `frontend/public/images/` (hero-band.svg,
+  how-it-works.svg, problem-stats.svg, privacy-architecture.svg, og-image.svg,
+  favicon.svg).
 - Тестові атрибути `data-testid` на ключових елементах (hero-cta-preorder,
   waitlist-name/email/segment/submit/success, waitlist-counter, grants-counter,
   faq-q-N).
@@ -143,17 +164,39 @@ landscape.png; full.png і hero.png — застаріла українська 
 
 ## 8. Чого бракує / наступні кроки
 
-1. **Секція команди** на сайті — USF прямо питає засновників (імена, ролі,
-   досвід). Критично для заявки.
+1. **Заповнити реальні імена засновників** у `frontend/src/data/team.js`
+   перед подачею в USF (масив `TEAM` зараз порожній; секція Team і nav-лінк
+   з'являться автоматично щойно там буде хоча б один запис). Тільки реальні
+   люди — рев'юери грантів перевіряють LinkedIn. USF прямо питає засновників
+   (імена, ролі, досвід).
 2. **Пітч-дек** (10–12 слайдів) — проблема, рішення, ринок, конкурентна
    матриця, модель, роадмап, команда, запит $25–50k.
-3. **Демо-відео ≥8 хв** з участю ≥50% засновників — вимога USF.
-4. **Юрособа в Україні** — обов'язково для USF.
+3. **Демо-відео**: для USF — ≥8 хв з участю ≥50% засновників; для EIC —
+   окремий 3-хвилинний пітч (до 3 членів core team). Один знятий асет легко
+   перетворити на обидва формати.
+4. **Юрособа в Україні** — обов'язково для USF; на лендінгу заявлено:
+   «UA legal entity incorporation planned before USF submission» — реально
+   зареєструвати ДО подачі.
 5. **Реальний email-домен** — зараз на сайті плейсхолдер `hello@stopbet.band`.
 6. **Продакшн-хостинг** лендінгу (Vercel/Netlify для фронту; бекенд — Render/
-   Fly.io або serverless; або статична форма через Formspree якщо без бекенду).
-7. **Прибрати тестові заявки** з `backend/data/waitlist.jsonl` перед публікацією.
+   Fly.io або serverless; або статична форма через Formspree якщо без бекенду)
+   **на реальному домені** stopbet.band; після деплою оновити og:url / OG- і
+   Twitter-мети в `frontend/public/index.html` (зараз вони вказують на
+   майбутній домен, який ще не існує).
+7. **Прибрати тестові заявки** з `backend/data/waitlist.jsonl` перед
+   публікацією (зараз там 3 тестові записи).
 8. Валідаційні інтерв'ю (етап 0) — 20–30 розмов до подачі заявки.
+9. Додати точне deep-посилання на звіт NCPG Helpline 2025, щойно знайдено
+   (зараз у Evidence & sources стоїть загальне ncpgambling.org).
+10. Повноцінні legal-сторінки: Privacy Policy і Terms (секція «Privacy by
+    design» з поясненням обробки даних уже є, але це не юридична політика;
+    must-пункт грантового чеклиста — GDPR-дані HRV/EDA+GPS чутливі).
+11. Зробити лічильник waitlist верифікованим на момент публікації («N signups
+    as of ДАТА», експортний список або скріншот з часом) — must-пункт
+    чеклиста: невірна тракція = червоний прапорець для рев'юера.
+12. Прив'язати roadmap до TRL-віх і дат (чеклист: рев'юер мапить
+    roadmap → TRL → використання грантових коштів; зараз TRL-стейтмент є,
+    явного мапінгу в roadmap — ні).
 
 ## 9. Обмеження та ризики (не втрачати з виду)
 
@@ -166,6 +209,60 @@ landscape.png; full.png і hero.png — застаріла українська 
   блокування працюють і без ML — це запасний варіант цінності.
 - На iOS блокування застосунків обмежене (Screen Time API); повноцінно — Android
   (Accessibility API/VPN).
+
+## 10. Ітерація run-20260919-grant — що змінилось (2026-09-19, гілка `pr-3`)
+
+Ітерація «підготовка лендінгу до грантових подач» (USF + EIC). Реалізовано й
+перевірено збірку; повний чеклист дослідження —
+`G:/repos/testssysite-evidence/run-20260919-grant/grant-checklist.md`.
+
+**1. Нові AI-авторські векторні візуали** (`frontend/public/images/`):
+`hero-band.svg` (темний продуктовий рендер для Hero), `how-it-works.svg`
+(пайплайн 4 етапів), `problem-stats.svg` (інфографіка зі статистикою WHO
+ICD-11 / NCPG 2025 / 360iResearch), `privacy-architecture.svg` (схема потоку
+даних), `og-image.svg`; відрендерений `frontend/public/og-image.png`
+(1200×630) і `images/favicon.svg`. Старе CSS-зображення браслета (BraceletMock)
+прибране; секцію «Project visual» видалено разом із `project-visual.jpg`
+(це був скріншот localhost з вотермаркою Emergent).
+
+**2. `frontend/public/index.html`**: ВИДАЛЕНО бейдж «Made with Emergent»
+(лишався попри заяви PR #3) і скрипт PostHog (сесійний рекординг суперечив
+GDPR-by-design наративу) — сторонніх трекерів не залишилось. Додано
+SVG-favicon і повні OpenGraph/Twitter-мети; og:url/og:image вказують на
+**майбутній** домен `https://stopbet.band/` (ще не живий — див. §8 п.6).
+Нові title/description.
+
+**3. Шрифти самохостяться**: лінки Google Fonts прибрані; Inter
+400/500/600/700 (woff2, ліцензія OFL) лежать у `frontend/public/fonts/`,
+`@font-face` — у `frontend/src/fonts.css`. Жодних сторонніх запитів шрифтів
+(GDPR-friendly).
+
+**4. Контент Landing.js — аудит чесності для грантів:**
+- Hero тепер на `hero-band.svg`; Problem вбудовує `problem-stats.svg`
+  (дубльовані stat-картки прибрані, залишено комплементарний callout 73%);
+  How-it-works вбудовує пайплайн; НОВА секція «Privacy by design»
+  (privacy-architecture.svg + копі on-device/encrypted/no-sale/consent,
+  nav-лінк «Privacy»).
+- «For grant committees» посилено: чесний TRL-стейтмент («TRL 3–4 algorithm +
+  software MVP validation; EIC UA call funds TRL 4→6–7»), «UA legal entity
+  incorporation planned before USF submission», «Civilian use only», рамка
+  «live waitlist signups» для лічильника, і блок «Evidence & sources»
+  (icd.who.int, ncpgambling.org, 360iresearch.com, eic.ec.europa.eu).
+- Секція Model показує ОБИДВА незалежні ринкові оцінювання
+  ($1.82B→$4.2B до 2032, 360iResearch; $2.49B→$5.8B до 2035,
+  WiseGuyReports) з футнотою, що TAM/SAM/SOM не заявляються.
+- Аудит медичних формулювань: «stops the urge» → «interrupts gambling
+  urges»; повний дисклеймер «not a medical device; does not diagnose, treat,
+  or prevent any disease» у FAQ + футері; «клінічний пілот» → «pilot with
+  clinics».
+- Seeds of Bravery ВИДАЛЕНО як ціль подачі (програма завершена — див. §6
+  п.2); grants/roadmap тепер згадують тільки USF + EIC. Виправлено опечатку
+  «soberity».
+
+**5. Команда без фейків**: `frontend/src/data/team.js` експортує `TEAM = []`
+з коментованим шаблоном запису `{name, role, bio, linkedin}`; секція Team і
+nav-лінк рендеряться ТІЛЬКИ коли масив непорожній. Жодних вигаданих
+засновників (чеклист: виявлений фейк гірший за чесне «coming soon»).
 
 ---
 

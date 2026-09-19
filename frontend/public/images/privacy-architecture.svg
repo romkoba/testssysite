@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img">
+  <title>Privacy architecture: encrypted data flow from band to companion app, support circle and therapist</title>
+  <defs>
+    <linearGradient id="ribGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+  </defs>
+
+  <!-- panel -->
+  <rect x="0" y="0" width="1200" height="675" rx="28" fill="#F4FAF7" stroke="#E2EFE8" stroke-width="2"/>
+
+  <!-- header -->
+  <text x="70" y="76" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="800" letter-spacing="4" fill="#059669">PRIVACY ARCHITECTURE</text>
+  <text x="70" y="121" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="800" fill="#0F172A">Encrypted end to end. Never sold.</text>
+
+  <!-- node: StopBet Band -->
+  <rect x="80" y="250" width="230" height="220" rx="20" fill="#FFFFFF" stroke="#DCEBE3" stroke-width="1.5"/>
+  <g transform="translate(195,336)">
+    <rect x="-16" y="-54" width="32" height="26" rx="10" fill="#0D2A21"/>
+    <rect x="-16" y="28" width="32" height="26" rx="10" fill="#0D2A21"/>
+    <rect x="-30" y="-40" width="60" height="80" rx="20" fill="#0B1F1A" stroke="#1E5C46" stroke-width="1.5"/>
+    <rect x="-22" y="-32" width="44" height="64" rx="14" fill="#071711"/>
+    <polyline points="-13,2 -6,2 -2,-9 3,11 8,-5 11,2 13,2" fill="none" stroke="#34D399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="195" y="414" text-anchor="middle" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="700" fill="#0F172A">StopBet Band</text>
+  <text x="195" y="438" text-anchor="middle" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#64748B">on-device sensing</text>
+
+  <!-- node: Companion app -->
+  <rect x="485" y="250" width="230" height="220" rx="20" fill="#FFFFFF" stroke="#DCEBE3" stroke-width="1.5"/>
+  <g transform="translate(600,332)">
+    <rect x="-35" y="-62" width="70" height="124" rx="16" fill="#0B1F1A" stroke="#1E5C46" stroke-width="1.5"/>
+    <rect x="-27" y="-48" width="54" height="96" rx="10" fill="#0F2A22"/>
+    <path d="M 0 -26 L 16 -19 C 16 -2 9 11 0 16 C -9 11 -16 -2 -16 -19 Z" fill="#10B981"/>
+    <polyline points="-7,-4 -2,2 8,-10" fill="none" stroke="#062B1F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="600" y="414" text-anchor="middle" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="700" fill="#0F172A">Companion app</text>
+  <text x="600" y="438" text-anchor="middle" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#64748B">blocks gambling apps &amp; sites</text>
+
+  <!-- node: Support circle -->
+  <rect x="890" y="208" width="230" height="110" rx="20" fill="#FFFFFF" stroke="#DCEBE3" stroke-width="1.5"/>
+  <g transform="translate(924,262)">
+    <circle cx="-6" cy="-8" r="6.5" fill="#0F766E"/>
+    <path d="M -16 6 a 10 10 0 0 1 20 0 z" fill="#0F766E"/>
+    <circle cx="11" cy="-3" r="5.5" fill="#10B981"/>
+    <path d="M 2 9 a 9 9 0 0 1 18 0 z" fill="#10B981"/>
+  </g>
+  <text x="956" y="258" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="700" fill="#0F172A">Support circle</text>
+  <text x="956" y="282" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#64748B">trusted person alerted</text>
+
+  <!-- node: Therapist -->
+  <rect x="890" y="360" width="230" height="110" rx="20" fill="#FFFFFF" stroke="#DCEBE3" stroke-width="1.5"/>
+  <g transform="translate(924,414)">
+    <rect x="-12" y="-14" width="24" height="30" rx="4" fill="none" stroke="#0F766E" stroke-width="2.5"/>
+    <rect x="-6" y="-18" width="12" height="8" rx="2" fill="#0F766E"/>
+    <line x1="-5" y1="-2" x2="5" y2="-2" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="-5" y1="6" x2="5" y2="6" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <text x="956" y="410" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="700" fill="#0F172A">Therapist</text>
+  <text x="956" y="434" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#64748B">reports with consent</text>
+
+  <!-- link: band -> app (encrypted sync) -->
+  <line x1="314" y1="358" x2="466" y2="358" stroke="#10B981" stroke-width="3"/>
+  <polygon points="469,349 483,358 469,367" fill="#10B981"/>
+  <text x="390" y="326" text-anchor="middle" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#047857">encrypted sync</text>
+  <g>
+    <circle cx="390" cy="358" r="14" fill="#FFFFFF" stroke="#10B981" stroke-width="1.5"/>
+    <path d="M 386 356 v -3.5 a 4 4 0 0 1 8 0 V 356" fill="none" stroke="#0F172A" stroke-width="2.2"/>
+    <rect x="383" y="355.5" width="14" height="10.5" rx="3" fill="#0F172A"/>
+    <circle cx="390" cy="360.5" r="1.5" fill="#34D399"/>
+  </g>
+
+  <!-- link: app -> support circle (encrypted alert) -->
+  <line x1="717" y1="316" x2="868" y2="266" stroke="#14B8A6" stroke-width="3"/>
+  <g transform="translate(884,261) rotate(-18.3)">
+    <polygon points="-2,-8 -16,0 -2,8" fill="#14B8A6"/>
+  </g>
+  <text x="798" y="262" text-anchor="middle" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F766E">encrypted alert</text>
+  <g>
+    <circle cx="798" cy="291" r="14" fill="#FFFFFF" stroke="#14B8A6" stroke-width="1.5"/>
+    <path d="M 794 289 v -3.5 a 4 4 0 0 1 8 0 V 289" fill="none" stroke="#0F172A" stroke-width="2.2"/>
+    <rect x="791" y="288.5" width="14" height="10.5" rx="3" fill="#0F172A"/>
+    <circle cx="798" cy="293.5" r="1.5" fill="#2DD4BF"/>
+  </g>
+
+  <!-- link: app -> therapist (dashed, consent) -->
+  <line x1="717" y1="402" x2="880" y2="403" stroke="#14B8A6" stroke-width="3" stroke-dasharray="8 6"/>
+  <g transform="translate(884,403) rotate(0.4)">
+    <polygon points="-2,-8 -16,0 -2,8" fill="#14B8A6"/>
+  </g>
+  <g>
+    <circle cx="798" cy="402" r="14" fill="#FFFFFF" stroke="#14B8A6" stroke-width="1.5"/>
+    <path d="M 794 400 v -3.5 a 4 4 0 0 1 8 0 V 400" fill="none" stroke="#0F172A" stroke-width="2.2"/>
+    <rect x="791" y="399.5" width="14" height="10.5" rx="3" fill="#0F172A"/>
+    <circle cx="798" cy="404.5" r="1.5" fill="#2DD4BF"/>
+  </g>
+  <rect x="742" y="428" width="118" height="26" rx="13" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.5"/>
+  <text x="801" y="445" text-anchor="middle" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#047857">with consent</text>
+
+  <!-- crossed-out data sale motif -->
+  <g transform="translate(150,566)">
+    <path d="M -20 -14 v 26 a 20 7 0 0 0 40 0 v -26" fill="#A9BAC4"/>
+    <ellipse cx="0" cy="-14" rx="20" ry="7" fill="#C6D2DA"/>
+    <circle cx="0" cy="0" r="32" fill="none" stroke="#F59E0B" stroke-width="5"/>
+    <line x1="-22" y1="-22" x2="22" y2="22" stroke="#F59E0B" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <text x="204" y="560" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="800" fill="#334155">Data sale</text>
+  <text x="204" y="582" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="500" fill="#94A3B8">never to brokers or ad networks</text>
+
+  <!-- privacy circle decor right -->
+  <g>
+    <circle cx="1030" cy="566" r="46" fill="none" stroke="#10B981" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="4 8"/>
+    <path d="M 1022 558 v -6 a 8 8 0 0 1 16 0 V 558" fill="none" stroke="#0F766E" stroke-width="4"/>
+    <rect x="1016" y="557" width="28" height="21" rx="6" fill="#0F766E"/>
+    <circle cx="1030" cy="567" r="3" fill="#34D399"/>
+  </g>
+
+  <!-- ribbon -->
+  <rect x="385" y="596" width="430" height="52" rx="26" fill="url(#ribGrad)"/>
+  <text x="600" y="629" text-anchor="middle" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="800" fill="#FFFFFF" letter-spacing="0.5">No data sale · GDPR by design</text>
+</svg>

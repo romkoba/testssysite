@@ -22,6 +22,7 @@ import {
   Building2,
   Check,
   CheckCircle2,
+  ExternalLink,
   FlaskConical,
   HandHeart,
   Heart,
@@ -37,6 +38,7 @@ import {
   Watch,
   X,
 } from "lucide-react";
+import { TEAM } from "@/data/team";
 
 const API = process.env.REACT_APP_BACKEND_URL
   ? `${process.env.REACT_APP_BACKEND_URL}/api`
@@ -46,10 +48,12 @@ const NAV = [
   { href: "#problem", label: "Problem" },
   { href: "#how", label: "How it works" },
   { href: "#features", label: "Features" },
+  { href: "#privacy", label: "Privacy" },
   { href: "#for", label: "Who it's for" },
   { href: "#landscape", label: "Competition" },
   { href: "#model", label: "Model" },
   { href: "#roadmap", label: "Roadmap" },
+  ...(TEAM.length > 0 ? [{ href: "#team", label: "Team" }] : []),
   { href: "#faq", label: "FAQ" },
 ];
 
@@ -87,6 +91,7 @@ function Header() {
             className="lg:hidden p-2"
             onClick={() => setOpen(!open)}
             aria-label="Menu"
+            aria-expanded={open}
             data-testid="menu-toggle"
           >
             {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -109,43 +114,6 @@ function Header() {
   );
 }
 
-function BraceletMock() {
-  return (
-    <div className="relative mx-auto w-64 sm:w-72" aria-hidden="true">
-      <div className="mx-auto w-40 sm:w-44">
-        <div className="h-16 rounded-t-[2rem] bg-gradient-to-b from-[#0c3a2c] to-[#0B1F1A]" />
-        <div className="relative rounded-[2.5rem] bg-[#0B1F1A] p-5 shadow-2xl border border-white/10">
-          <div className="rounded-2xl bg-[#10291f] px-4 py-6 text-center">
-            <p className="text-[10px] uppercase tracking-[0.2em] text-emerald-300/70">Pulse · HRV</p>
-            <svg viewBox="0 0 120 36" className="w-full h-9 my-2">
-              <polyline
-                className="pulse-line"
-                fill="none"
-                stroke="#34d399"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                points="0,22 18,22 26,22 32,8 40,32 48,14 54,22 72,22 80,22 86,10 94,30 102,16 108,22 120,22"
-              />
-            </svg>
-            <p className="text-2xl font-bold text-white">
-              72 <span className="text-xs font-normal text-emerald-300/70">bpm</span>
-            </p>
-            <p className="mt-1 text-[11px] text-emerald-200/80">Urge risk: low</p>
-          </div>
-          <div className="absolute -right-1 top-1/2 h-8 w-1.5 -translate-y-1/2 rounded bg-emerald-400/60" />
-        </div>
-        <div className="h-16 rounded-b-[2rem] bg-gradient-to-b from-[#0B1F1A] to-[#0c3a2c]" />
-      </div>
-      <div className="absolute -left-6 top-6 rounded-lg bg-white shadow-lg border border-border px-3 py-2 text-xs font-semibold flex items-center gap-1.5">
-        <MapPin className="w-3.5 h-3.5 text-primary" /> Geofencing
-      </div>
-      <div className="absolute -right-4 bottom-10 rounded-lg bg-white shadow-lg border border-border px-3 py-2 text-xs font-semibold flex items-center gap-1.5">
-        <Activity className="w-3.5 h-3.5 text-primary" /> EDA sensor
-      </div>
-    </div>
-  );
-}
-
 function Hero({ count }) {
   return (
     <section id="top" className="bg-gradient-to-b from-[#ECF7F2] to-white">
@@ -155,7 +123,7 @@ function Hero({ count }) {
             Wellness wearable · MVP stage
           </span>
           <h1 className="mt-6 text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.05]">
-            A wristband that stops the urge to gamble
+            A wristband that interrupts gambling urges
           </h1>
           <p className="mt-6 text-lg text-muted-foreground leading-relaxed max-w-xl">
             StopBet Band detects the physiological signature of gambling craving and intervenes
@@ -178,7 +146,7 @@ function Hero({ count }) {
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
             <span className="flex items-center gap-1.5">
               <Users className="w-4 h-4 text-primary" />
-              <strong className="text-foreground" data-testid="waitlist-counter">{count}</strong>&nbsp;on the waitlist
+              <strong className="text-foreground" data-testid="waitlist-counter">{count}</strong>&nbsp;on the live waitlist
             </span>
             <span className="flex items-center gap-1.5">
               <Lock className="w-4 h-4 text-primary" /> Data is never sold
@@ -196,76 +164,55 @@ function Hero({ count }) {
             </a>
           </div>
         </div>
-        <BraceletMock />
+        <div className="relative">
+          <img
+            src="/images/hero-band.svg"
+            alt="StopBet Band product render: a dark wellness wristband with a live HRV pulse trace and a low urge-risk reading, surrounded by GPS and intervention motifs"
+            className="w-full max-w-lg mx-auto"
+            width="1200"
+            height="900"
+            loading="eager"
+            data-testid="hero-visual"
+          />
+        </div>
       </div>
     </section>
   );
 }
-
-function ProjectVisual() {
-  return (
-    <section aria-labelledby="project-visual-title" className="max-w-6xl mx-auto px-6 pb-16 lg:pb-24">
-      <figure className="overflow-hidden rounded-3xl border border-border bg-card shadow-sm">
-        <img
-          src="/project-visual.jpg"
-          alt="StopBet Band project visual provided by the team"
-          className="block w-full aspect-[16/10] object-cover"
-          width="2560"
-          height="1600"
-          loading="eager"
-        />
-        <figcaption className="flex flex-col gap-2 border-t border-border px-6 py-4 text-sm sm:flex-row sm:items-center sm:justify-between">
-          <span id="project-visual-title" className="font-semibold">Project visual</span>
-          <span className="text-muted-foreground">Team-provided project visual</span>
-        </figcaption>
-      </figure>
-    </section>
-  );
-}
-
-const STATS = [
-  {
-    value: "1–3%",
-    label: "of adults are problem gamblers; another 5–8% are at risk",
-    source: "WHO, ICD-11",
-  },
-  {
-    value: "31%",
-    label: "of helpline contacts now concern online gambling (was 23% a year earlier)",
-    source: "NCPG, 2025",
-  },
-  {
-    value: "73%",
-    label: "of people seeking help report financial ruin as their motivation",
-    source: "NCPG, 2025",
-  },
-  {
-    value: "$4.2B",
-    label: "projected responsible-gaming solutions market by 2032 (CAGR 12.7%)",
-    source: "360iResearch, 2026",
-  },
-];
 
 function Problem() {
   return (
     <section id="problem" className="max-w-6xl mx-auto px-6 py-16 lg:py-24">
       <p className="text-sm uppercase tracking-[0.2em] font-semibold text-primary">The problem</p>
       <h2 className="mt-3 text-3xl lg:text-4xl font-bold tracking-tight max-w-2xl">
-        The casino moved into your pocket. The barriers didn't.
+        Software tools guard the door. Nothing guards the moment of urge.
       </h2>
       <p className="mt-4 text-muted-foreground max-w-3xl leading-relaxed">
         Existing tools — GamStop, Gamban, BetBlocker — are software that a new device or offshore
         account bypasses in five minutes. The moment of craving stays unprotected: only seconds
         pass between the thought "one more bet" and the money leaving your account.
       </p>
-      <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        {STATS.map((s) => (
-          <div key={s.value} className="rounded-2xl border border-border bg-card p-6">
-            <p className="text-3xl font-black text-primary">{s.value}</p>
-            <p className="mt-2 text-sm text-muted-foreground leading-snug">{s.label}</p>
-            <p className="mt-3 text-xs text-muted-foreground/70">Source: {s.source}</p>
-          </div>
-        ))}
+      <figure className="mt-10">
+        <img
+          src="/images/problem-stats.svg"
+          alt="Infographic: the craving spike curve with StopBet intervening at its peak; 1–3% of adults live with gambling disorder (WHO ICD-11), 31% of NCPG helpline calls now cite online gambling (NCPG 2025), and the responsible-gaming market grows from $1.82B to $4.2B by 2032 (360iResearch)"
+          className="w-full rounded-3xl border border-border bg-white shadow-sm"
+          width="1200"
+          height="675"
+          loading="lazy"
+        />
+        <figcaption className="mt-3 text-xs text-muted-foreground">
+          Sources: WHO ICD-11 (gambling disorder, 6C50); National Council on Problem Gambling,
+          Helpline Report 2025; 360iResearch, Responsible Gaming Solutions Market, 2026.
+        </figcaption>
+      </figure>
+      <div className="mt-6 rounded-2xl border border-border bg-card p-6 flex flex-col sm:flex-row sm:items-center gap-4">
+        <p className="text-3xl font-black text-primary shrink-0">73%</p>
+        <p className="text-sm text-muted-foreground leading-relaxed">
+          of people seeking help report financial ruin as their motivation — most ask for support
+          only after the damage is done. StopBet Band is built for the moment before it.
+          <span className="block mt-1 text-xs text-muted-foreground/70">Source: NCPG, 2025</span>
+        </p>
       </div>
     </section>
   );
@@ -300,7 +247,17 @@ function HowItWorks() {
       <div className="max-w-6xl mx-auto px-6 py-16 lg:py-24">
         <p className="text-sm uppercase tracking-[0.2em] font-semibold text-primary">The solution</p>
         <h2 className="mt-3 text-3xl lg:text-4xl font-bold tracking-tight">How it works</h2>
-        <div className="mt-10 grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <figure className="mt-10">
+          <img
+            src="/images/how-it-works.svg"
+            alt="Pipeline diagram of the four steps: 1 Detect (HRV, EDA, GPS), 2 Intervene (vibration and breathing exercise), 3 Block (gambling apps locked), 4 Support (trusted circle alerted)"
+            className="w-full rounded-3xl border border-border bg-white shadow-sm"
+            width="1600"
+            height="520"
+            loading="lazy"
+          />
+        </figure>
+        <div className="mt-6 grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           {STEPS.map((s) => (
             <div key={s.title} className="rounded-2xl bg-white border border-border p-6">
               <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-secondary text-primary">
@@ -372,6 +329,77 @@ function Features() {
   );
 }
 
+const PRIVACY_POINTS = [
+  {
+    icon: Lock,
+    title: "On-device detection",
+    text: "Craving patterns are recognized on your band and phone. Raw sensor streams never leave your device.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Encrypted end to end",
+    text: "HRV/EDA features and location checks are encrypted in transit and at rest.",
+  },
+  {
+    icon: Ban,
+    title: "Never sold",
+    text: "No data sales, no brokers, no ad networks. Zero is the number.",
+  },
+  {
+    icon: CheckCircle2,
+    title: "GDPR by design",
+    text: "Data minimization, explicit consent, one-tap export and deletion.",
+  },
+  {
+    icon: Users,
+    title: "Support circle — only with consent",
+    text: "A trusted person or therapist sees an alert only if you enabled it, and you can revoke access anytime.",
+  },
+];
+
+function Privacy() {
+  return (
+    <section id="privacy" className="bg-[#ECF7F2]">
+      <div className="max-w-6xl mx-auto px-6 py-16 lg:py-24">
+        <p className="text-sm uppercase tracking-[0.2em] font-semibold text-primary">
+          Privacy by design
+        </p>
+        <h2 className="mt-3 text-3xl lg:text-4xl font-bold tracking-tight max-w-2xl">
+          Sensitive data stays yours
+        </h2>
+        <p className="mt-4 text-muted-foreground max-w-3xl leading-relaxed">
+          The band reads physiological signals (HRV, EDA) and location context — exactly the
+          categories of data that must never leak. The architecture is built so it can't.
+        </p>
+        <figure className="mt-10">
+          <img
+            src="/images/privacy-architecture.svg"
+            alt="Data-flow diagram: encrypted sync from the band to the companion app, consent-gated alerts to the support circle, consent-gated reports to the therapist, and no data sale to brokers or ad networks"
+            className="w-full rounded-3xl border border-border bg-white shadow-sm"
+            width="1200"
+            height="675"
+            loading="lazy"
+          />
+          <figcaption className="mt-3 text-xs text-muted-foreground">
+            Encrypted end to end. Never sold. No data sale, GDPR by design.
+          </figcaption>
+        </figure>
+        <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {PRIVACY_POINTS.map((p) => (
+            <div key={p.title} className="rounded-2xl bg-white border border-border p-6">
+              <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-secondary text-primary">
+                <p.icon className="w-5 h-5" />
+              </span>
+              <h3 className="mt-4 text-lg font-bold">{p.title}</h3>
+              <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{p.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 const AUDIENCES = [
   {
     icon: HandHeart,
@@ -386,7 +414,7 @@ const AUDIENCES = [
   {
     icon: Stethoscope,
     title: "Clinics & therapists",
-    text: "Objective data between sessions: when the craving hits, what triggers it, and whether therapy works.",
+    text: "Objective data between sessions: when the craving hits, what triggers it, and how the support plan is working.",
   },
   {
     icon: Landmark,
@@ -516,7 +544,7 @@ function Landscape() {
             <p className="text-sm text-muted-foreground">$199 per device + $9.99/mo subscription</p>
           </div>
         </div>
-        <ul className="mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <ul className="mt-5 grid sm:grid-cols-2 gap-3">
           {MOAT.map((m) => (
             <li key={m} className="flex gap-2 text-sm font-medium leading-snug">
               <Check className="w-4 h-4 mt-0.5 shrink-0 text-primary" />
@@ -572,6 +600,35 @@ function Model() {
       <p className="mt-6 text-sm text-muted-foreground">
         Target LTV per user — $330–450 (device + 14 months of subscription on average).
       </p>
+      <div className="mt-10">
+        <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+          Market — responsible-gaming solutions
+        </h3>
+        <div className="mt-4 grid sm:grid-cols-2 gap-6">
+          <div className="rounded-2xl border border-border bg-secondary/50 p-6">
+            <p className="text-3xl font-black text-primary">
+              $1.82B <span className="text-muted-foreground font-medium">→</span> $4.2B
+            </p>
+            <p className="mt-2 text-sm text-muted-foreground">
+              2025 → 2032, CAGR 12.7% (360iResearch).
+            </p>
+          </div>
+          <div className="rounded-2xl border border-border bg-secondary/50 p-6">
+            <p className="text-3xl font-black text-primary">
+              $2.49B <span className="text-muted-foreground font-medium">→</span> $5.8B
+            </p>
+            <p className="mt-2 text-sm text-muted-foreground">
+              2025 → 2035, alternative estimate (WiseGuyReports).
+            </p>
+          </div>
+        </div>
+        <p className="mt-3 text-xs text-muted-foreground leading-relaxed">
+          Sources: 360iResearch, Responsible Gaming Solutions Market (2026); WiseGuyReports
+          (alternative estimate). Two independent third-party estimates are shown rather than
+          picking the larger number; no TAM/SAM/SOM breakdown is claimed beyond these published
+          figures.
+        </p>
+      </div>
     </section>
   );
 }
@@ -580,7 +637,7 @@ const PHASES = [
   {
     phase: "Stage 0 · now",
     title: "Validation",
-    text: "Interviews with players, families, and therapists. Waitlist building. Grant applications: Ukrainian Startup Fund, Seeds of Bravery.",
+    text: "Interviews with players, families, and therapists. Waitlist building. Grant applications: Ukrainian Startup Fund and EIC programs.",
   },
   {
     phase: "Stage 1 · 0–6 mo",
@@ -590,12 +647,12 @@ const PHASES = [
   {
     phase: "Stage 2 · 6–12 mo",
     title: "Crowdfunding + pilot",
-    text: "An Indiegogo campaign and a clinical pilot of 50–100 users with 2–3 clinics. Collecting a craving-physiology dataset.",
+    text: "An Indiegogo campaign and a pilot of 50–100 users together with 2–3 clinics. Collecting a craving-physiology dataset.",
   },
   {
     phase: "Stage 3 · 12–24 mo",
     title: "Own band",
-    text: "nRF52-based hardware: PPG + EDA + GPS, removal sensor. A clinical effectiveness study.",
+    text: "nRF52-based hardware: PPG + EDA + GPS, removal sensor. An independent effectiveness study with partner clinics.",
   },
   {
     phase: "Stage 4 · 24+ mo",
@@ -629,6 +686,55 @@ function Roadmap() {
   );
 }
 
+function Team() {
+  if (TEAM.length === 0) return null;
+  return (
+    <section id="team" className="max-w-6xl mx-auto px-6 py-16 lg:py-24">
+      <p className="text-sm uppercase tracking-[0.2em] font-semibold text-primary">Team</p>
+      <h2 className="mt-3 text-3xl lg:text-4xl font-bold tracking-tight">Who is building StopBet Band</h2>
+      <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {TEAM.map((member) => (
+          <div key={member.name} className="rounded-2xl border border-border bg-card p-6">
+            <h3 className="text-lg font-bold">{member.name}</h3>
+            <p className="text-sm font-semibold text-primary">{member.role}</p>
+            <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{member.bio}</p>
+            {member.linkedin && (
+              <a
+                href={member.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary underline underline-offset-4 hover:text-primary/80"
+              >
+                LinkedIn
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            )}
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+const EVIDENCE_LINKS = [
+  {
+    label: "WHO — ICD-11, gambling disorder (6C50)",
+    href: "https://icd.who.int",
+  },
+  {
+    label: "NCPG — National Problem Gambling Helpline data",
+    href: "https://www.ncpgambling.org",
+  },
+  {
+    label: "360iResearch — Responsible Gaming Solutions Market",
+    href: "https://www.360iresearch.com",
+  },
+  {
+    label: "EIC — Ukrainian deep-tech call (TRL 4 → 6–7)",
+    href: "https://eic.ec.europa.eu",
+  },
+];
+
 function Grants({ count }) {
   return (
     <section id="grants" className="max-w-6xl mx-auto px-6 py-16 lg:py-24">
@@ -639,10 +745,46 @@ function Grants({ count }) {
           </p>
           <h2 className="mt-3 text-3xl font-bold tracking-tight">Transparency instead of promises</h2>
           <p className="mt-4 text-emerald-100/70 leading-relaxed">
-            We are preparing applications to the Ukrainian Startup Fund, Seeds of Bravery, and the
-            EIC. Every number we put in an application is openly collected on this site.
+            We are preparing applications to the Ukrainian Startup Fund and to EIC programs,
+            including the Ukrainian deep-tech call. Every number in an application is openly
+            sourced and re-checkable on this page.
           </p>
-          <div className="mt-6 flex items-center gap-3">
+          <ul className="mt-6 space-y-2.5 text-sm text-emerald-100/80">
+            <li className="flex gap-2.5">
+              <Check className="w-4 h-4 mt-0.5 shrink-0 text-emerald-300" />
+              <span>
+                <strong className="text-white">Current stage: TRL 3–4</strong> (algorithm +
+                software MVP validation); the EIC Ukrainian deep-tech call funds TRL 4 → 6–7.
+              </span>
+            </li>
+            <li className="flex gap-2.5">
+              <Check className="w-4 h-4 mt-0.5 shrink-0 text-emerald-300" />
+              <span>UA legal entity incorporation planned before USF submission.</span>
+            </li>
+            <li className="flex gap-2.5">
+              <Check className="w-4 h-4 mt-0.5 shrink-0 text-emerald-300" />
+              <span>Civilian use only — a consumer wellness product with no military application.</span>
+            </li>
+          </ul>
+          <div className="mt-8">
+            <p className="text-sm font-semibold text-white">Evidence &amp; sources</p>
+            <ul className="mt-3 space-y-2 text-sm">
+              {EVIDENCE_LINKS.map((l) => (
+                <li key={l.href}>
+                  <a
+                    href={l.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-emerald-100/80 underline underline-offset-4 hover:text-emerald-300"
+                  >
+                    {l.label}
+                    <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="mt-8 flex items-center gap-3">
             <Building2 className="w-5 h-5 text-emerald-300" />
             <a href="mailto:hello@stopbet.band" className="underline underline-offset-4 hover:text-emerald-300">
               hello@stopbet.band
@@ -652,11 +794,11 @@ function Grants({ count }) {
         <div className="grid grid-cols-2 gap-4">
           <div className="rounded-2xl bg-white/5 border border-white/10 p-5">
             <p className="text-3xl font-black text-emerald-300" data-testid="grants-counter">{count}</p>
-            <p className="mt-1 text-sm text-emerald-100/70">waitlist signups</p>
+            <p className="mt-1 text-sm text-emerald-100/70">live waitlist signups</p>
           </div>
           <div className="rounded-2xl bg-white/5 border border-white/10 p-5">
             <p className="text-3xl font-black text-emerald-300">40%</p>
-            <p className="mt-1 text-sm text-emerald-100/70">of grant to hardware &amp; ML, 25% to the clinical pilot</p>
+            <p className="mt-1 text-sm text-emerald-100/70">of grant to hardware &amp; ML, 25% to the pilot program</p>
           </div>
           <div className="rounded-2xl bg-white/5 border border-white/10 p-5">
             <p className="text-3xl font-black text-emerald-300">$25–50k</p>
@@ -746,7 +888,7 @@ function WaitlistForm({ onJoined }) {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
-            placeholder="you@example.com"
+            placeholder="name@email.com"
             className="mt-1.5"
           />
         </div>
@@ -825,7 +967,7 @@ function Waitlist({ onJoined }) {
 const FAQ_ITEMS = [
   {
     q: "Is this a medical device?",
-    a: "No. StopBet Band is positioned as a wellness device and does not replace professional treatment. Clinical validation and certification run on a separate track at stages 2–3 together with partner clinics.",
+    a: "No. StopBet Band is a wellness product, not a medical device. It does not diagnose, treat, or prevent any disease — including gambling disorder — and it does not replace professional care. A separate validation and certification track with partner clinics is planned at stages 2–3.",
   },
   {
     q: "What stops a person from just taking the band off?",
@@ -837,7 +979,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "What about data privacy?",
-    a: "Physiological data is encrypted, never sold to third parties, and belongs to the user. Reports reach a therapist only with explicit consent. GDPR by design.",
+    a: "Physiological data is encrypted, never sold to third parties, and belongs to the user. Reports reach a therapist only with explicit consent. GDPR by design — see the Privacy by design section above.",
   },
   {
     q: "How are you different from GamStop or Gamban?",
@@ -883,9 +1025,10 @@ function Footer() {
               StopBet Band
             </div>
             <p className="mt-3 text-sm text-emerald-100/60 max-w-sm leading-relaxed">
-              A wellness wearable against problem gambling. Not a replacement for professional
-              treatment. If you or a loved one needs help, please reach out to your national
-              problem-gambling helpline.
+              A wellness wearable against problem gambling. StopBet Band is not a medical device:
+              it does not diagnose, treat, or prevent any disease and does not replace
+              professional care. If you or a loved one needs help, please reach out to your
+              national problem-gambling helpline.
             </p>
           </div>
           <div className="text-sm text-emerald-100/60 space-y-2">
@@ -898,6 +1041,11 @@ function Footer() {
             <p>
               <a href="#grants" className="hover:text-emerald-300">
                 For grant committees &amp; partners
+              </a>
+            </p>
+            <p>
+              <a href="#privacy" className="hover:text-emerald-300">
+                Privacy by design
               </a>
             </p>
           </div>
@@ -933,14 +1081,15 @@ export default function Landing() {
     <div className="min-h-screen bg-white">
       <Header />
       <Hero count={displayCount} />
-      <ProjectVisual />
       <Problem />
       <HowItWorks />
       <Features />
+      <Privacy />
       <Audiences />
       <Landscape />
       <Model />
       <Roadmap />
+      <Team />
       <Grants count={displayCount} />
       <Waitlist onJoined={setCount} />
       <Faq />
